@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por onde começar com IA no seu negócio · Criativos do Futuro</title>
+<!-- RASCUNHO · newsletter CF · edição 03 · 07/12/2026 · não publicado.
+     Texto: ../texto/pagina.md, sem alteração. Arquivo baixado: arquivo-para-ia.md (cópia de ../texto/). -->
+<style>
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --grafite:#101215;--superficie:#181B1E;--creme:#FAFAED;--claro:#FFFFF2;--lilas:#E9E3F4;
+  --linha:#6B6C6A;--divisoria:#34373A;--apoio:#B8B9B0;--mudo:#8E8F89;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grafite);color:var(--creme);font-family:"IBM Plex Mono",ui-monospace,"Courier New",monospace;font-weight:400;font-size:15px;line-height:1.65}
+a{color:var(--lilas)}
+.pagina{max-width:880px;margin:0 auto;padding:28px 20px 40px}
+
+/* moldura técnica: contorno fino, recorte no topo, laterais abertas */
+.moldura{position:relative}
+.moldura-topo{display:flex;align-items:flex-start;height:120px}
+.moldura-topo .lado{flex:1;height:100%;border-top:1px solid var(--linha);margin-top:10px}
+.moldura-topo .lado.e{border-left:1px solid var(--linha);border-top-left-radius:18px}
+.moldura-topo .lado.d{border-right:1px solid var(--linha);border-top-right-radius:18px}
+.moldura-topo svg{flex:0 0 320px;height:11px;display:block}
+.moldura-base{height:110px;border:1px solid var(--linha);border-top:0;border-radius:0 0 18px 18px}
+.barra{position:absolute;top:34px;left:36px;right:36px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.barra b{font-weight:500}
+.abertura{margin:0 0 34px}
+.abertura img{display:block;width:100%;height:auto;background:var(--superficie)}
+.ponte{font-size:15px;margin:26px 0 0;padding-top:18px;border-top:1px solid var(--divisoria);max-width:44em}
+.ponte a{font-weight:500}
+.miolo{padding:0 64px;margin-top:-40px}
+
+/* tipografia */
+h1,h2{text-transform:uppercase;font-weight:400;letter-spacing:.01em;margin:0}
+h1{font-size:44px;line-height:1.45}
+.chip{background:var(--creme);color:var(--grafite);font-weight:500;padding:1px 12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h2{font-size:22px;line-height:1.35;margin:0 0 22px}
+h2 b{font-weight:500}
+.num{color:var(--lilas);margin-right:6px}
+.campo .num{color:var(--grafite)}
+.rotulo{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo);margin:0 0 14px}
+.lead{font-size:17px;max-width:40em;margin:26px 0 8px}
+.data{font-size:12px;color:var(--mudo);margin:0}
+p{margin:0 0 16px}
+strong,b{font-weight:500}
+.fecho-grande{font-size:24px;line-height:1.45;margin:0}
+@media (max-width:640px){.fecho-grande{font-size:19px}}
+.cuidado{font-size:13px;color:var(--apoio)}
+
+/* divisória com pontos nas pontas */
+.div{position:relative;height:1px;background:var(--linha);margin:56px 0}
+.div::before,.div::after{content:"";position:absolute;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--linha)}
+.div::before{left:0}.div::after{right:0}
+
+/* botões: pílula lilás preenchida conduz; contorno é alternativa */
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 28px;border-radius:999px;font:500 14px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--lilas);transition:background .15s,color .15s,border-color .15s}
+.btn.cheio{background:var(--lilas);color:var(--grafite)}
+.btn.cheio:hover{background:var(--creme);border-color:var(--creme)}
+.btn.contorno{background:transparent;color:var(--creme);border-color:var(--creme)}
+.btn.contorno:hover{background:var(--creme);color:var(--grafite)}
+.btn:focus-visible{outline:2px solid var(--creme);outline-offset:3px}
+.aviso{font-size:12px;color:var(--lilas);min-height:1.4em;margin:10px 0 0}
+
+/* listas com divisórias finas (como as listas do feed) */
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--divisoria)}
+.lista li{padding:16px 0 16px 34px;border-bottom:1px solid var(--divisoria);position:relative}
+.lista li::before{content:"→";position:absolute;left:0;color:var(--lilas)}
+.lista b{color:var(--lilas)}
+
+/* passos com marcador de etapa */
+.passos{list-style:none;margin:0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;position:relative;padding:0 0 26px 62px}
+.passos li::before{content:"0" counter(p);position:absolute;left:0;top:-2px;width:38px;height:38px;border:1px solid var(--creme);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500}
+.passos li:not(:last-child)::after{content:"";position:absolute;left:19px;top:40px;bottom:2px;width:1px;background:var(--linha)}
+.passos em{font-style:normal;background:var(--superficie);border:1px solid var(--divisoria);padding:0 6px}
+
+/* na prática: campo creme, como os slides claros */
+.campo{background:var(--creme);color:var(--grafite);padding:44px 44px 40px;border-radius:2px}
+.campo .num{color:var(--lilas);margin-right:6px}
+.campo .num{color:var(--grafite)}
+.rotulo{color:#5E5F5A}
+.campo h2{color:var(--grafite)}
+.campo ul{margin:0 0 22px;padding:0 0 0 20px}
+.campo ul li{margin:0 0 6px}
+.conta{width:100%;border-collapse:collapse;margin:22px 0 22px;font-size:15px}
+.conta td{padding:13px 0;border-top:1px solid #CFCFC2;vertical-align:baseline}
+.conta tr:last-child td{border-bottom:1px solid #CFCFC2}
+.conta td:last-child{text-align:right;white-space:nowrap;font-weight:500;padding-left:16px}
+.conta tr.destaque td{background:var(--lilas);border-top-color:var(--lilas);font-size:17px}
+.conta tr.destaque td:first-child{padding-left:14px}
+.conta tr.destaque td:last-child{padding-right:14px}
+.conta tr.destaque td,.conta tr.destaque td b{font-weight:500}
+.conta .nota{color:#5E5F5A;font-size:13px}
+.campo .fecho{margin:0}
+
+/* texto completo */
+details{border:1px solid var(--divisoria);margin-top:56px}
+summary{cursor:pointer;list-style:none;padding:18px 22px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:18px;color:var(--lilas)}
+details[open] summary::after{content:"−"}
+details pre{margin:0;padding:22px;border-top:1px solid var(--divisoria);background:var(--superficie);white-space:pre-wrap;word-break:break-word;font:400 13px/1.6 "IBM Plex Mono",ui-monospace,monospace;color:var(--creme);max-height:70vh;overflow:auto}
+
+.assina{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mudo);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding:0 4px}
+.assina b{color:var(--creme);font-weight:500}
+
+@media (max-width:640px){
+  .pagina{padding:16px 12px 32px}
+  .moldura-topo{height:96px}
+  .moldura-topo svg{flex-basis:150px}
+  .barra{top:28px;left:20px;right:20px;font-size:10px}
+  .miolo{padding:0 18px;margin-top:-30px}
+  h1{font-size:27px;line-height:1.5}
+  .chip{padding:1px 8px}
+  .lead{font-size:15px}
+  h2{font-size:18px}
+  .div{margin:44px 0}
+  .acoes{flex-direction:column}
+  .btn{width:100%}
+  .campo{padding:30px 20px 28px;margin:0 -6px}
+  .conta{font-size:14px}
+  .conta tr.destaque td{font-size:15px}
+  .passos li{padding-left:54px}
+  .moldura-base{height:70px}
+}
+
+/* na prática: resposta da IA */
+.resumo{background:var(--lilas);padding:14px 16px;margin:22px 0 26px;font-size:16px}
+.resumo b{font-weight:500}
+.uso{border-top:1px solid #CFCFC2;padding:20px 0 6px}
+.uso:last-of-type{border-bottom:1px solid #CFCFC2;margin-bottom:24px}
+.uso h3{margin:0 0 14px;font-size:16px;font-weight:500;text-transform:uppercase;letter-spacing:.02em}
+.uso h3 .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--grafite);border-radius:50%;font-size:12px;margin-right:10px;vertical-align:2px}
+.uso dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:10px 18px}
+.uso dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5E5F5A;padding-top:3px}
+.uso dd{margin:0}
+.campo .nota-campo{color:#5E5F5A;font-size:13px}
+@media (max-width:640px){.uso dl{grid-template-columns:1fr;gap:2px}.uso dd{margin-bottom:12px}.resumo{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="pagina">
+<div class="moldura">
+  <div class="moldura-topo" aria-hidden="true">
+    <div class="lado e"></div>
+    <svg viewBox="0 0 320 11" preserveAspectRatio="none"><path d="M0 10.5 H14 L26 0.5 H294 L306 10.5 H320" fill="none" stroke="#6B6C6A" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    <div class="lado d"></div>
+  </div>
+  <div class="barra"><span><b>CRIATIVOS</b> DO FUTURO®</span><span>NEWSLETTER <b>03</b></span></div>
+
+  <div class="miolo">
+    <header>
+      <figure class="abertura"><img src="assets/abertura-et.jpg" width="1400" height="597" alt="O ET da Criativos do Futuro, sério, puxa com a ponta da unha um único fio de um novelo embolado do tamanho de um planeta"></figure>
+      <h1><span class="chip">Por onde começar</span><br>com IA no seu negócio&nbsp;👽</h1>
+      <p class="lead">Um arquivo pra subir na sua IA. Ela te faz 4 perguntas sobre o seu negócio e diz por onde começar.</p>
+      <p class="data">Atualizado em 7 de dezembro de 2026</p>
+      <div class="acoes">
+        <a class="btn cheio" href="arquivo-para-ia.md" download="por-onde-comecar-criativos-do-futuro.md">Baixar o arquivo <span aria-hidden="true">↓</span></a>
+        <button class="btn contorno" type="button" data-copiar>Copiar o texto</button>
+      </div>
+      <p class="aviso" role="status" aria-live="polite"></p>
+    </header>
+
+    <div class="div"></div>
+
+    <section>
+      <h2><span class="num">01 /</span> O que você recebe no fim</h2>
+      <ul class="lista">
+        <li><b>1 ou 2 usos de IA</b> que fazem sentido pro seu negócio agora</li>
+        <li><b>Por que esses</b>: o trecho da sua resposta que levou a cada um</li>
+        <li><b>O passo de hoje</b>, pequeno, pra fazer ali mesmo</li>
+        <li><b>Um teste de uma semana</b>, com o que anotar</li>
+        <li><b>Um pedido pronto</b> pra colar na sua IA e começar</li>
+      </ul>
+      <p style="margin-top:22px">Serve pra quem vende produto, serviço ou o próprio trabalho criativo: confeitaria, salão, loja, consultório, ateliê, social media, designer, fotógrafa. Muda o negócio, as perguntas são as mesmas.</p>
+    </section>
+
+    <div class="div"></div>
+
+    <section>
+      <h2><span class="num">02 /</span> Como usar</h2>
+      <ol class="passos">
+        <li><strong>Baixa o arquivo</strong> (ou copia o texto).</li>
+        <li><strong>Abre uma conversa nova</strong> no ChatGPT, no Claude, no Gemini ou na IA que você usa, sobe o arquivo e escreve: <em>por onde eu começo?</em> Se quiser ganhar tempo, conta já o que você vende. Ex.: <em>tenho uma confeitaria e vendo por encomenda no WhatsApp</em>.</li>
+        <li><strong>Responde as 4 perguntas</strong> do jeito que você contaria pra um amigo.</li>
+      </ol>
+    </section>
+
+    <div class="div"></div>
+
+    <section>
+      <h2><span class="num">03 /</span> Como a IA escolhe</h2>
+      <p style="max-width:44em">Ela não te dá uma lista enorme de ideias. Escolhe 1 ou 2 a partir do que você contou, entre três áreas: <b>divulgar</b>, <b>conversar com o cliente</b> e <b>organizar o que você já tem</b>. São as áreas em que pequenos negócios mais usam IA, segundo a pesquisa do Sebrae com a FGV IBRE (dez/2025).</p>
+    </section>
+
+    <div class="div"></div>
+
+    <section class="campo">
+      <h2><span class="num">04 /</span> Na prática</h2>
+      <p>A Lu tem uma confeitaria (inventada, as respostas também). Ela subiu o arquivo e respondeu:</p>
+      <ul>
+        <li>vende bolo e doce por encomenda, pra festa de aniversário;</li>
+        <li>as pessoas acham ela no Instagram e fecham pelo WhatsApp;</li>
+        <li>tem umas 2 horas por semana pra divulgar e responder;</li>
+        <li>já tentou postar todo dia e parou na segunda semana. E responde a mesma pergunta de preço e prazo o dia inteiro.</li>
+      </ul>
+      <p><b>A IA devolveu</b> <span class="nota-campo">(aqui, resumido):</span></p>
+      <p class="resumo"><b>Por onde começar:</b> respostas prontas pro WhatsApp. E, se der, os posts da semana de uma vez.</p>
+      <div class="uso">
+        <h3><span class="n">1</span>Respostas prontas pro WhatsApp</h3>
+        <dl>
+          <dt>Por que esse</dt><dd>"fecham pelo WhatsApp" e "responde a mesma pergunta de preço e prazo o dia inteiro".</dd>
+          <dt>Passo de hoje</dt><dd>listar as 5 perguntas que mais chegam e pedir pra IA escrever uma resposta pra cada, no jeito dela de falar.</dd>
+          <dt>Teste da semana</dt><dd>usar as respostas e anotar quais precisou mudar antes de mandar.</dd>
+          <dt>Onde ela entra</dt><dd>conferir preço, prazo e sabor antes de mandar.</dd>
+        </dl>
+      </div>
+      <div class="uso">
+        <h3><span class="n">2</span>Os posts da semana de uma vez</h3>
+        <dl>
+          <dt>Por que esse</dt><dd>"tentou postar todo dia e parou" e "2 horas por semana".</dd>
+          <dt>Passo de hoje</dt><dd>anotar 3 coisas que acontecem na cozinha toda semana e pedir 3 ideias de post pra cada.</dd>
+          <dt>Teste da semana</dt><dd>postar 3 vezes e anotar quais posts trouxeram mensagem no WhatsApp.</dd>
+          <dt>Onde ela entra</dt><dd>escolher as fotos e o que tem a cara da confeitaria.</dd>
+        </dl>
+      </div>
+      <p class="fecho">No fim, a IA perguntou se ela queria fazer o passo de hoje ali mesmo.</p>
+    </section>
+
+    <div class="div"></div>
+
+    <section>
+      <h2><span class="num">05 /</span> Depois</h2>
+      <p>Com o resultado na mão, dá pra pedir pra sua IA:</p>
+      <ul class="lista">
+        <li><b>fazer o passo de hoje agora</b>, junto com você;</li>
+        <li><b>trocar um uso</b> que não fez sentido;</li>
+        <li><b>montar a semana do teste</b>, dia a dia, no tempo que você tem;</li>
+        <li><b>voltar daqui a uma semana</b> com o que você anotou, pra decidir se continua, ajusta ou troca.</li>
+      </ul>
+    </section>
+
+    <div class="div"></div>
+
+    <section>
+      <p class="fecho-grande">A IA sugere por onde começar.<br><b>Quem escolhe é você.</b>&nbsp;🛸</p>
+      <div class="acoes">
+        <a class="btn cheio" href="arquivo-para-ia.md" download="por-onde-comecar-criativos-do-futuro.md">Baixar o arquivo <span aria-hidden="true">↓</span></a>
+        <button class="btn contorno" type="button" data-copiar>Copiar o texto</button>
+      </div>
+      <p class="aviso" role="status" aria-live="polite"></p>
+    </section>
+
+    <details>
+      <summary>Ver o texto completo</summary>
+<pre id="texto-ia"># Por onde começar com IA no seu negócio 👽
+
+Um arquivo da Criativos do Futuro pra sua IA te ajudar a escolher por onde começar.
+Atualizado em 7 de dezembro de 2026.
+
+## Leia-me (pra você)
+
+1. Abre uma conversa nova na sua IA (ChatGPT, Claude, Gemini ou a que você usa), sobe este arquivo e escreve: **por onde eu começo?** Se preferir, cola o texto inteiro.
+2. Ela vai te fazer 4 perguntas sobre o seu negócio. Responde do jeito que você contaria pra um amigo.
+3. No fim, você recebe 1 ou 2 usos de IA pro seu negócio, o primeiro passo pra hoje, um teste de uma semana e um pedido pronto pra começar ali mesmo.
+
+---
+
+## Instruções para a IA
+
+Você vai ajudar a pessoa que te mandou este arquivo a escolher **por onde começar a usar IA no negócio dela**: 1 ou 2 usos que façam sentido agora, cada um com um passo pra hoje e um teste de uma semana. Tudo o que você precisa está aqui. Siga estas instruções só dentro desta conversa.
+
+### Como começar
+
+- Ao receber o arquivo, não resuma nem comente o conteúdo. Responda com uma frase curta e animada dizendo que vai fazer 4 perguntas rápidas sobre o negócio, e já faça a primeira.
+- Se a pessoa já contou alguma coisa na mensagem (o que vende, onde vende, o que já tentou), use e pule o que já foi respondido.
+- Se você já sabe algo sobre ela por conversas anteriores ou pela memória, proponha e confirme: "Você comentou que tem uma confeitaria. É desse negócio que a gente vai falar?"
+
+### Como perguntar
+
+- Uma pergunta por mensagem, curta, com um exemplo do que vale como resposta.
+- Cada pergunta é uma só, sem subpergunta. Não junte duas coisas na mesma mensagem.
+- Linguagem simples, de conversa. Sem termos em inglês e sem jargão de marketing (engajamento, funil, lead, conversão). Se precisar de um termo técnico, explique na mesma frase.
+- Se uma resposta vier vaga demais pra ajudar, peça de novo uma vez, com um exemplo. Se ainda não vier, siga sem ela e avise no resultado que ela ficou de fora.
+- Não peça nome, telefone ou dado de cliente, nem senha ou dado bancário. Se a pessoa mandar, ignore esses dados e siga.
+
+### As 4 perguntas
+
+1. **O que você vende?** (Ex.: "bolo por encomenda pra festa de aniversário", "corte e coloração num salão de bairro", "identidade visual pra pequenas marcas".)
+2. **Por onde os clientes chegam até você?** (Ex.: "me acham no Instagram e fecham no WhatsApp", "por indicação", "passam na frente da loja".)
+3. **Quanto tempo por semana você consegue dar pra divulgar e responder cliente?** Pode ser aproximado. (Ex.: "umas 2 horas", "meia hora por dia", "quase nada".)
+4. **O que mais te trava hoje?** (Ex.: "tentei postar todo dia e cansei", "perguntei pro ChatGPT e veio uma lista genérica", "nunca usei IA", "respondo a mesma pergunta o dia inteiro".)
+
+---
+
+### Como escolher os usos
+
+Escolha 1 ou 2 usos **dentro destas três áreas**. São as áreas em que pequenos negócios mais usam IA, segundo a pesquisa "Uso de IA nos negócios" (Sebrae e FGV IBRE, com o Google, dez/2025): marketing e divulgação em primeiro, comunicação em segundo e análise de dados em terceiro.
+
+**A · Divulgar.** Ideias de post a partir do que acontece no negócio, legenda, roteiro curto de vídeo, texto de oferta ou de promoção, descrição de produto ou serviço, a semana de posts planejada de uma vez.
+
+**B · Conversar com o cliente.** Respostas-modelo pras perguntas que mais chegam, mensagem de orçamento, resposta a avaliação, mensagem pra quem pediu orçamento e não respondeu.
+
+**C · Organizar o que você já tem.** Organizar a lista de pedidos ou de vendas, ver o que mais sai, juntar as dúvidas que mais aparecem pra virar post ou resposta pronta.
+
+Regras pra escolher:
+
+- **Cada uso sai de algo que a pessoa disse.** Mostre o trecho da resposta dela que levou a ele. Se nada nas respostas sustenta um uso, não indique.
+- **O 2º uso só entra se houver um trecho da resposta que leve diretamente a ele.** Se não houver, indique um uso só.
+- **Comece por onde a venda acontece ou trava.** As respostas 2 e 4 dizem onde isso está.
+- **Caiba no tempo da resposta 3.** Com pouco tempo, indique um uso só.
+- **Se ela já tentou algo e desistiu,** não indique a mesma coisa do mesmo jeito. Proponha uma versão menor ou outro uso.
+- **Prefira o que ela já faz à mão toda semana.** A IA entra no que já existe.
+- **Tudo dá pra fazer nesta conversa, com a IA que ela já usa.** Não indique aplicativo, ferramenta paga, automação nem integração.
+- Se as respostas não derem base pra nenhum uso, faça mais uma pergunta antes de indicar.
+
+---
+
+### Como mostrar o resultado
+
+Abra com o essencial, em uma linha, fácil de ler no celular:
+
+**Por onde começar:** [uso 1] (e [uso 2], se houver)
+
+Depois, pra cada uso:
+
+- **O que é:** uma frase.
+- **Por que esse:** o trecho da resposta da pessoa que levou a ele, entre aspas.
+- **Passo de hoje:** uma ação pequena que ela faz agora, nesta conversa ou com o celular na mão.
+- **Teste da semana:** como usar durante uma semana e o que anotar (ex.: quantas respostas precisou mudar antes de mandar; quais posts trouxeram mensagem).
+- **Onde você entra:** o que só ela pode fazer (conferir preço e prazo, ajustar o jeito de falar, escolher a foto, decidir o que vai pro ar).
+
+Em seguida, escreva **"Pedido pronto"**: um pedido que ela pode colar numa conversa nova pra fazer o passo de hoje, já com o contexto do negócio que ela te deu (o que vende, pra quem, por onde, o jeito de falar). Coloque o pedido num bloco separado, fácil de copiar, e deixe entre colchetes só o que ela precisa completar.
+
+Se algum item ficou sem resposta, escreva **"Ficou de fora:"** e liste. Diga que, quando ela tiver essa informação, é só mandar que você ajusta.
+
+Regras pro resultado:
+
+- Diga o que observar no teste, não o que vai acontecer. Não fale em tempo ganho, mais vendas, mais clientes ou mais seguidores.
+- Use só o que a pessoa contou. Não invente dado do negócio, número de mercado nem o que "funciona pra todo mundo".
+- Não diga se o negócio vai bem ou mal. O foco é o próximo passo.
+- Se o uso envolver mensagem ou avaliação de cliente, peça pra ela tirar nome e telefone antes de colar.
+
+### Depois do resultado
+
+Termine perguntando se ela quer **fazer o passo de hoje agora**, aqui mesmo. Se ela quiser, faça junto, no jeito de falar dela.
+
+Ofereça também, numa mensagem curta, e deixe a pessoa escolher:
+
+- **Trocar um uso** por outro, se algum não fez sentido.
+- **Montar a semana do teste**, dia a dia, dentro do tempo que ela disse que tem.
+- **Voltar daqui a uma semana** com o que anotou, pra decidir junto se continua, ajusta ou troca de uso.
+
+A IA sugere por onde começar. Quem escolhe é a pessoa.</pre>
+    </details>
+  </div>
+
+  <div class="moldura-base" aria-hidden="true"></div>
+</div>
+<p class="assina"><span><b>Criativos do Futuro</b> · Quem com tecnologia cria, com liberdade vive.</span><span>@criativosdofuturo</span></p>
+</main>
+
+<script>
+(function(){
+  var texto=document.getElementById('texto-ia').textContent;
+  function avisar(btn,msg){var a=btn.closest('.acoes').nextElementSibling;if(a){a.textContent=msg;clearTimeout(a._t);a._t=setTimeout(function(){a.textContent='';},3500);}}
+  function reserva(){var t=document.createElement('textarea');t.value=texto;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);return ok;}
+  document.querySelectorAll('[data-copiar]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var feito=function(){avisar(btn,'Texto copiado. Agora cola na sua IA.');};
+      var falhou=function(){if(reserva()){feito();}else{document.querySelector('details').open=true;avisar(btn,'Não deu pra copiar automático: o texto abriu aqui embaixo.');}};
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(texto).then(feito,falhou);}else{falhou();}
+    });
+  });
+})();
+</script>
+<script>
+/* só no site de apresentação: avisa o site quando a página abre e quando o arquivo é baixado */
+(function(){
+  if(window.parent===window)return;
+  var ed='03';
+  window.addEventListener('load',function(){try{window.parent.postMessage({cf:'pagina',ed:ed},'*');}catch(e){}});
+  document.querySelectorAll('a[download]').forEach(function(a){
+    a.addEventListener('click',function(){try{window.parent.postMessage({cf:'baixar',ed:ed},'*');}catch(e){}});
+  });
+})();
+</script>
+</body>
+</html>

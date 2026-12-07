@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>Newsletter CF · proposta para a liderança</title>
+<style>
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-regular.woff2) format("woff2");font-weight:300 400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --grafite:#101215;--superficie:#181B1E;--creme:#FAFAED;--claro:#FFFFF2;--lilas:#E9E3F4;
+  --linha:#6B6C6A;--divisoria:#34373A;--apoio:#B8B9B0;--mudo:#8E8F89;--escuro-mudo:#5E5F5A;
+  --menu:64px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--menu) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--grafite);color:var(--creme);font-family:"IBM Plex Mono",ui-monospace,"Courier New",monospace;font-weight:400;font-size:15px;line-height:1.65}
+body.travado{overflow:hidden}
+a{color:var(--lilas)}
+b,strong{font-weight:500}
+p{margin:0 0 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.estreito{max-width:46em}
+
+/* ── menu fixo ─────────────────────────────── */
+.menu{position:fixed;inset:0 0 auto 0;height:var(--menu);z-index:50;background:rgba(16,18,21,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--divisoria)}
+.menu .wrap{height:100%;display:flex;align-items:center;gap:22px}
+.marca{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--creme);text-decoration:none;white-space:nowrap}
+.marca b{font-weight:500}
+.ancoras{display:flex;gap:14px;margin:0 auto;padding:0;list-style:none}
+.ancoras a{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--apoio);text-decoration:none;white-space:nowrap;padding:6px 0;border-bottom:1px solid transparent}
+.ancoras a:hover,.ancoras a.ativo{color:var(--creme);border-bottom-color:var(--lilas)}
+.menu .btn{min-height:40px;padding:8px 16px;font-size:11px;white-space:nowrap}
+.abre-menu{display:none;margin-left:auto;background:none;border:1px solid var(--linha);color:var(--creme);font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+@media (max-width:1240px){
+  .ancoras{display:none}
+  .abre-menu{display:inline-flex;align-items:center}
+  .menu .btn{display:none}
+  .menu.aberto .ancoras{display:flex;flex-direction:column;gap:0;position:absolute;top:var(--menu);left:0;right:0;background:var(--grafite);border-bottom:1px solid var(--divisoria);padding:8px 40px 22px;max-height:calc(100vh - var(--menu));overflow:auto}
+  .menu.aberto .ancoras a{display:block;font-size:13px;padding:14px 0;border-bottom:1px solid var(--divisoria)}
+  .menu.aberto .ancoras .so-movel{display:block;padding-top:18px}
+  .menu.aberto .ancoras .so-movel .btn{display:flex;width:100%;font-size:13px;border-bottom:1px solid var(--lilas);color:var(--grafite)}
+}
+.so-movel{display:none}
+
+/* ── botões (pílula lilás conduz, contorno é alternativa) ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;font:500 13px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--lilas);transition:background .15s,color .15s,border-color .15s;text-align:center}
+.btn.cheio{background:var(--lilas);color:var(--grafite)}
+.btn.cheio:hover{background:var(--creme);border-color:var(--creme)}
+.btn.contorno{background:transparent;color:var(--creme);border-color:var(--creme)}
+.btn.contorno:hover{background:var(--creme);color:var(--grafite)}
+.btn.texto{background:transparent;border-color:transparent;color:var(--lilas);padding-left:6px;padding-right:6px;text-decoration:underline;text-underline-offset:.2em}
+.btn.texto:hover{color:var(--creme)}
+.btn:focus-visible,.abre-menu:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--creme);outline-offset:3px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
+.campo .btn.cheio{background:var(--grafite);color:var(--creme);border-color:var(--grafite)}
+.campo .btn.cheio:hover{background:var(--lilas);color:var(--grafite);border-color:var(--grafite)}
+
+/* ── moldura técnica (como nas peças do feed) ── */
+.moldura{position:relative}
+.moldura-topo{display:flex;align-items:flex-start;height:90px}
+.moldura-topo .lado{flex:1;height:100%;border-top:1px solid var(--linha);margin-top:10px}
+.moldura-topo .lado.e{border-left:1px solid var(--linha);border-top-left-radius:18px}
+.moldura-topo .lado.d{border-right:1px solid var(--linha);border-top-right-radius:18px}
+.moldura-topo svg{flex:0 0 320px;height:11px;display:block}
+.moldura-base{height:70px;border:1px solid var(--linha);border-top:0;border-radius:0 0 18px 18px}
+.moldura .barra{position:absolute;top:30px;left:32px;right:32px;display:flex;justify-content:space-between;gap:16px;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.moldura .miolo{padding:0 56px;margin-top:-30px}
+.moldura .rodape-barra{position:absolute;bottom:22px;left:32px;right:32px;display:flex;justify-content:space-between;gap:16px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--apoio)}
+.moldura .miolo-lados{border-left:1px solid var(--linha);border-right:1px solid var(--linha)}
+
+/* ── tipografia ── */
+h1,h2,h3{text-transform:uppercase;font-weight:400;letter-spacing:.01em;margin:0}
+h1{font-size:46px;line-height:1.42}
+h2{font-size:30px;line-height:1.4;margin:0 0 28px}
+h3{font-size:17px;line-height:1.45;margin:0 0 12px}
+h2 b,h1 b,h3 b{font-weight:500}
+.chip{background:var(--creme);color:var(--grafite);font-weight:500;padding:1px 12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.etiqueta{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--apoio);margin:0 0 22px}
+.etiqueta::after{content:"";flex:1;height:1px;background:var(--divisoria)}
+.etiqueta b{color:var(--lilas);font-weight:500}
+.lead{font-size:17px;line-height:1.65}
+.nota{font-size:12px;line-height:1.6;color:var(--mudo);margin-top:26px;max-width:62em}
+.lilas{color:var(--lilas)}
+
+/* seções */
+section.bloco{padding:104px 0 0}
+.div{position:relative;height:1px;background:var(--linha);margin:0}
+.div::before,.div::after{content:"";position:absolute;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--linha)}
+.div::before{left:0}.div::after{right:0}
+
+/* listas com seta */
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--divisoria)}
+.lista li{padding:15px 0 15px 34px;border-bottom:1px solid var(--divisoria);position:relative}
+.lista li::before{content:"→";position:absolute;left:0;color:var(--lilas)}
+.lista b{color:var(--lilas)}
+
+/* ── abertura ── */
+.abertura{padding-top:calc(var(--menu) + 36px)}
+.abertura .moldura-topo{height:110px}
+.abertura .miolo{padding:0 64px 0}
+.abertura h1{max-width:15em;margin-top:6px}
+.abertura .lead{max-width:44em;margin-top:28px}
+.capas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:52px 0 0}
+.capas a{display:block;text-decoration:none;color:var(--apoio);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.capas img{display:block;width:100%;height:auto;aspect-ratio:560/238;object-fit:cover;background:var(--superficie);border:1px solid var(--divisoria);margin-bottom:10px;transition:border-color .15s}
+.capas a:hover img{border-color:var(--lilas)}
+.capas a:hover{color:var(--creme)}
+
+/* ── campo creme (como os slides claros) ── */
+.campo{background:var(--creme);color:var(--grafite);padding:52px 56px 48px;border-radius:2px}
+.campo .etiqueta{color:var(--escuro-mudo)}
+.campo .etiqueta::after{background:#CFCFC2}
+.campo .etiqueta b{color:var(--grafite)}
+.campo h2{color:var(--grafite)}
+.defs{margin:0;border-top:1px solid #CFCFC2}
+.defs div{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid #CFCFC2}
+.defs dt{font-weight:500;text-transform:uppercase;font-size:13px;letter-spacing:.04em;padding-top:2px}
+.defs dd{margin:0}
+.defs div.pedido{background:var(--lilas);border-bottom-color:var(--lilas);padding-left:16px;padding-right:16px;margin:0 -16px}
+
+/* ── passos numerados ── */
+.etapas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:p}
+.etapas li{counter-increment:p;position:relative;padding:62px 26px 0 0}
+.etapas li::before{content:"0" counter(p);position:absolute;left:0;top:0;width:40px;height:40px;border:1px solid var(--creme);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;background:var(--grafite);z-index:1}
+.etapas li:not(:last-child)::after{content:"";position:absolute;left:40px;right:0;top:20px;height:1px;background:var(--linha)}
+.etapas h3{font-size:15px;margin-bottom:10px}
+.etapas h3 .lilas{font-weight:500}
+.etapas p{font-size:14px;color:var(--creme)}
+
+.regras{margin-top:64px;display:grid;grid-template-columns:280px 1fr;gap:40px;border-top:1px solid var(--linha);padding-top:30px}
+.regras h3{font-size:15px}
+.fala{font-size:19px;line-height:1.55;margin:56px 0 0;max-width:40em}
+
+/* ── edições ── */
+.edicao{margin-top:72px}
+.edicao .grade{display:grid;grid-template-columns:380px 1fr;gap:64px;align-items:start}
+.celular{position:relative;width:100%;max-width:380px;border:1px solid var(--linha);border-radius:38px;padding:12px;background:#0B0C0E;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.celular .tela{border-radius:28px;overflow:hidden;background:var(--grafite);border:1px solid var(--divisoria)}
+.celular .topo{display:flex;flex-direction:column;gap:2px;padding:14px 18px 10px;border-bottom:1px solid var(--divisoria);background:var(--superficie);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--apoio)}
+.celular .topo .linha{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:28px}
+.celular .topo b{color:var(--creme);font-weight:500}
+.celular .assunto{color:var(--creme);text-transform:none;letter-spacing:0;font-size:12px;line-height:1.4}
+.celular .dica{color:var(--lilas)}
+.celular .voltar{display:none;background:none;border:1px solid var(--lilas);color:var(--lilas);font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:7px 10px;cursor:pointer}
+.celular.na-pagina .voltar{display:inline-block}
+.celular.na-pagina .dica{display:none}
+.celular iframe{display:block;width:100%;height:640px;border:0;background:var(--grafite)}
+.celular::before{content:"";position:absolute;top:5px;left:50%;width:70px;height:4px;margin-left:-35px;border-radius:4px;background:var(--divisoria)}
+.edicao .num-ed{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--apoio);margin:0 0 12px}
+.edicao .num-ed b{color:var(--creme)}
+.edicao h3.titulo{font-size:26px;line-height:1.4;margin:0 0 22px}
+.contexto{color:var(--apoio);font-size:14px;margin:0 0 26px;padding-left:16px;border-left:1px solid var(--lilas)}
+.edicao .acoes{margin-top:30px}
+
+/* ── cartões ── */
+.grade-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grade-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cartao{border:1px solid var(--linha);border-radius:18px;padding:30px 28px 26px;position:relative}
+.cartao .k{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--creme);color:var(--grafite);font-weight:500;padding:2px 10px;margin:0 0 18px}
+.cartao h3{font-size:16px}
+.cartao .mostra{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--divisoria);font-size:14px;color:var(--apoio)}
+.cartao .mostra b{color:var(--lilas)}
+.difs{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--linha)}
+.difs div{padding:26px 28px 22px 0;border-bottom:1px solid var(--divisoria)}
+.difs div:nth-child(odd){border-right:1px solid var(--divisoria)}
+.difs div:nth-child(even){padding-left:28px}
+.difs h3{font-size:15px;color:var(--lilas);font-weight:500}
+.quatro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:q}
+.quatro li{counter-increment:q;border-top:1px solid var(--creme);padding-top:18px}
+.quatro li::before{content:"0" counter(q) " /";display:block;color:var(--lilas);font-size:13px;margin-bottom:12px}
+.quatro b{display:block;text-transform:uppercase;font-size:14px;letter-spacing:.02em;margin-bottom:8px}
+.quatro li{font-size:14px}
+.lado h3{display:flex;align-items:center;gap:10px}
+.falta{list-style:none;margin:0;padding:0;counter-reset:f;border-top:1px solid var(--divisoria)}
+.falta li{counter-increment:f;display:grid;grid-template-columns:56px 1fr;padding:16px 0;border-bottom:1px solid var(--divisoria)}
+.falta li::before{content:"0" counter(f);color:var(--lilas);font-weight:500}
+.lista-sem{list-style:none;padding:0;margin:0}
+
+/* decisões */
+.decisoes{list-style:none;margin:0;padding:0;counter-reset:d;border-top:1px solid #CFCFC2}
+.decisoes li{counter-increment:d;display:grid;grid-template-columns:56px 1fr;padding:16px 0;border-bottom:1px solid #CFCFC2;font-size:16px}
+.decisoes li::before{content:"0" counter(d);font-weight:500}
+
+/* fecho */
+.fecho{padding:120px 0 40px;text-align:left}
+.fecho h2{font-size:34px;line-height:1.45;margin:0;max-width:24em}
+.fecho h2 + h2{margin-top:8px}
+
+/* ── materiais ── */
+.materiais{background:var(--superficie);margin-top:110px;padding:96px 0 104px;border-top:1px solid var(--divisoria)}
+.faixa{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--lilas);border-radius:14px;padding:16px 20px;font-size:14px;margin:0 0 44px;max-width:62em}
+.faixa::before{content:"!";flex:0 0 24px;height:24px;border-radius:50%;background:var(--lilas);color:var(--grafite);font-weight:500;display:flex;align-items:center;justify-content:center;font-size:13px}
+.disparo{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+.disparo li{counter-increment:s;padding:16px 0 16px 46px;border-top:1px solid var(--divisoria);position:relative;font-size:14px}
+.disparo li::before{content:"0" counter(s);position:absolute;left:0;top:16px;color:var(--lilas);font-weight:500}
+.pacote{border:1px solid var(--linha);border-radius:18px;padding:34px 34px 30px;margin-top:28px;background:var(--grafite);display:grid;grid-template-columns:240px 1fr;gap:36px}
+.pacote img{width:100%;height:auto;display:block;border:1px solid var(--divisoria);aspect-ratio:560/238;object-fit:cover}
+.pacote .data{font-size:12px;color:var(--mudo);margin:6px 0 22px}
+.pacote h3{font-size:18px;margin:0}
+.copiaveis{margin:0;padding:0;list-style:none;border-top:1px solid var(--divisoria)}
+.copiaveis li{display:grid;grid-template-columns:170px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--divisoria);font-size:14px}
+.copiaveis .r{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--apoio)}
+.copiar{background:none;border:1px solid var(--linha);color:var(--creme);font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:0 14px;min-height:36px;min-width:88px;cursor:pointer;white-space:nowrap}
+.copiar:hover{border-color:var(--lilas);color:var(--lilas)}
+.copiar.ok{background:var(--lilas);color:var(--grafite);border-color:var(--lilas)}
+.baixar{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.baixar .btn{min-height:44px;padding:10px 18px;font-size:12px}
+.peq{font-size:12px;color:var(--mudo);margin-top:20px}
+
+/* números e rodapé */
+details.fontes{border:1px solid var(--divisoria);border-radius:14px;margin-top:72px}
+details.fontes summary{cursor:pointer;list-style:none;padding:18px 22px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+details.fontes summary::-webkit-details-marker{display:none}
+details.fontes summary::after{content:"+";font-size:18px;color:var(--lilas)}
+details.fontes[open] summary::after{content:"−"}
+details.fontes ul{margin:0;padding:6px 22px 22px 22px;font-size:13px;color:var(--apoio)}
+details.fontes li{margin:0 0 10px}
+details.fontes li b{color:var(--creme)}
+footer.rodape{padding:32px 0 44px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mudo)}
+footer.rodape .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer.rodape b{color:var(--creme);font-weight:500}
+
+/* ── visualizadores em tela cheia ── */
+.tela-cheia{position:fixed;inset:0;z-index:100;background:var(--grafite);display:none;flex-direction:column}
+.tela-cheia.aberto{display:flex}
+.tela-cheia .cab{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--divisoria);background:var(--grafite);flex-wrap:wrap}
+.tela-cheia .cab .t{font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-right:auto}
+.tela-cheia .cab .t b{font-weight:500}
+.tela-cheia .cab .btn{min-height:40px;padding:8px 16px;font-size:12px}
+.tela-cheia iframe{flex:1;width:100%;border:0;background:var(--grafite)}
+#vis-pagina .voltar-email{display:none}
+#vis-pagina.na-pagina-de-email .voltar-email{display:inline-flex}
+
+#vis-arquivo{z-index:110}
+#vis-arquivo .corpo{flex:1;overflow:auto;padding:36px 20px 80px}
+.arq-cab{max-width:860px;margin:0 auto 22px}
+.arq-cab h2{font-size:24px;margin:0 0 10px}
+.arq-cab p{color:var(--apoio);margin:0 0 20px;max-width:44em}
+.arq-cab .acoes{margin:0}
+.arq-cab .aviso{min-height:1.5em;color:var(--lilas);font-size:12px;margin:10px 0 0}
+.abas{display:flex;gap:0;max-width:860px;margin:0 auto}
+.abas button{background:none;border:1px solid var(--linha);border-bottom:0;color:var(--apoio);font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;cursor:pointer;border-radius:10px 10px 0 0;margin-right:-1px}
+.abas button[aria-selected="true"]{background:var(--creme);color:var(--grafite);border-color:var(--creme)}
+.abas .nome{margin-left:auto;align-self:center;font-size:11px;color:var(--mudo);letter-spacing:.02em}
+.folha{max-width:860px;margin:0 auto;background:var(--creme);color:var(--grafite);padding:48px 56px 56px;border-radius:0 2px 2px 2px;font-size:14.5px;line-height:1.7}
+.folha h1{font-size:26px;line-height:1.4;margin:0 0 18px}
+.folha h2{font-size:18px;margin:38px 0 16px;padding-top:24px;border-top:1px solid #CFCFC2}
+.folha h3{font-size:14.5px;margin:28px 0 10px;text-transform:uppercase;letter-spacing:.03em;font-weight:500}
+.folha hr{border:0;height:1px;background:var(--grafite);margin:34px 0;opacity:.35}
+.folha ul,.folha ol{margin:0 0 16px;padding-left:24px}
+.folha li{margin:0 0 7px}
+.folha li > ul,.folha li > ol{margin:8px 0 4px}
+.folha code{background:#ECECDF;padding:1px 5px;font-size:.95em}
+.folha blockquote{margin:0 0 16px;padding:4px 0 4px 16px;border-left:3px solid var(--lilas)}
+.folha strong{font-weight:500;background:linear-gradient(transparent 62%,var(--lilas) 62%)}
+.folha pre.cru{white-space:pre-wrap;word-break:break-word;margin:0;font:400 13px/1.65 "IBM Plex Mono",monospace}
+
+.link-decisoes{margin:26px 0 0}
+.link-decisoes a{color:var(--grafite);font-weight:500;text-transform:uppercase;letter-spacing:.05em;font-size:13px;text-underline-offset:.25em}
+.link-decisoes a:hover{background:var(--lilas)}
+.quatro.tres{grid-template-columns:repeat(3,1fr)}
+@media (max-width:640px){.quatro.tres{grid-template-columns:1fr}}
+@media (max-width:767px){
+  .celular{border:0;border-radius:0;padding:0;background:none;box-shadow:none;max-width:none;margin:0 -18px;width:auto}
+  .celular::before{display:none}
+  .celular .tela{border-radius:0;border-left:0;border-right:0}
+}
+/* ── responsivo ── */
+@media (max-width:1000px){
+  .edicao .grade{grid-template-columns:1fr;gap:36px}
+  .celular{margin:0 auto}
+  .etapas{grid-template-columns:1fr 1fr;row-gap:40px}
+  .etapas li:nth-child(2)::after{display:none}
+  .quatro{grid-template-columns:1fr 1fr}
+  .grade-3{grid-template-columns:1fr}
+  .disparo{grid-template-columns:1fr}
+  .pacote{grid-template-columns:1fr;gap:22px}
+  .pacote img{max-width:420px}
+}
+@media (max-width:640px){
+  :root{--menu:58px}
+  body{font-size:14.5px}
+  .wrap{padding:0 18px}
+  .menu.aberto .ancoras{padding:4px 18px 20px}
+  .marca{font-size:11px}
+  h1{font-size:27px;line-height:1.5}
+  h2{font-size:21px;line-height:1.45;margin-bottom:22px}
+  .chip{padding:1px 8px}
+  .lead{font-size:15px}
+  section.bloco{padding-top:76px}
+  .moldura-topo{height:72px}
+  .abertura .moldura-topo{height:86px}
+  .moldura-topo svg{flex-basis:120px}
+  .moldura .barra{top:24px;left:18px;right:18px;font-size:10px}
+  .moldura .barra span:last-child{text-align:right}
+  .abertura .miolo,.moldura .miolo{padding:0 18px;margin-top:-22px}
+  .moldura-base{height:44px}
+  .acoes{flex-direction:column}
+  .acoes .btn{width:100%}
+  .capas{grid-template-columns:1fr 1fr;gap:10px}
+  .capas a:last-child{grid-column:1 / -1}
+  .campo{padding:34px 20px 30px;margin:0 -6px}
+  .defs div{grid-template-columns:1fr;gap:4px}
+  .etapas{grid-template-columns:1fr;row-gap:0}
+  .etapas li{padding:0 0 28px 60px}
+  .etapas li::after{display:none}
+  .etapas li:not(:last-child)::before{}
+  .etapas li:not(:last-child) {background:linear-gradient(var(--linha),var(--linha)) 19px 42px / 1px calc(100% - 44px) no-repeat}
+  .regras{grid-template-columns:1fr;gap:12px;margin-top:48px}
+  .fala{font-size:16px}
+  .edicao{margin-top:56px}
+  .edicao h3.titulo{font-size:19px}
+  
+  .grade-2,.difs,.quatro{grid-template-columns:1fr}
+  .difs div,.difs div:nth-child(even){padding:22px 0 18px;border-right:0}
+  .cartao{padding:24px 20px 20px}
+  .fecho{padding-top:84px}
+  .fecho h2{font-size:21px}
+  .materiais{padding:72px 0 80px;margin-top:84px}
+  .pacote{padding:24px 18px 22px}
+  .copiaveis li{grid-template-columns:1fr auto;gap:6px 12px}
+  .copiaveis .r{grid-column:1 / -1}
+  .baixar .btn{width:100%}
+  .tela-cheia .cab{padding:10px 12px;gap:8px}
+  .tela-cheia .cab .t{flex-basis:100%;font-size:11px}
+  .tela-cheia .cab .btn{flex:1}
+  #vis-arquivo .corpo{padding:22px 10px 60px}
+  .folha{padding:28px 20px 34px;font-size:14px}
+  .folha h1{font-size:19px}
+  .folha h2{font-size:15px}
+  .abas .nome{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ MENU FIXO ═══════════ -->
+<header class="menu" id="menu">
+  <div class="wrap">
+    <a class="marca" href="#topo"><b>CRIATIVOS</b> DO FUTURO®</a>
+    <ul class="ancoras" id="ancoras">
+      <li><a href="#proposta">A proposta</a></li>
+      <li><a href="#por-que">Por quê</a></li>
+      <li><a href="#caminho">O caminho</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#edicoes">As edições</a></li>
+      <li><a href="#decisoes">Decisões</a></li>
+      <li><a href="#diferencial">O diferencial</a></li>
+      <li><a href="#proximos-passos">Próximos passos</a></li>
+      <li><a href="#materiais">Materiais</a></li>
+      <li class="so-movel"><a class="btn cheio" href="#edicoes">Ler as edições</a></li>
+    </ul>
+    <a class="btn cheio" href="#edicoes">Ler as edições</a>
+    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="ancoras">Menu</button>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- ═══════════ 1 · ABERTURA ═══════════ -->
+<section class="abertura">
+  <div class="wrap">
+    <div class="moldura">
+      <div class="moldura-topo" aria-hidden="true"><div class="lado e"></div><svg viewBox="0 0 320 11" preserveAspectRatio="none"><path d="M0 10.5 H14 L26 0.5 H294 L306 10.5 H320" fill="none" stroke="#6B6C6A" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="lado d"></div></div>
+      <div class="barra"><span><b>Newsletter CF</b></span><span>Proposta para a liderança</span></div>
+      <div class="miolo">
+        <h1>Toda semana, <span class="chip">um arquivo</span> que trabalha <b>na IA de quem lê</b>&nbsp;👽</h1>
+        <div class="lead">
+          <p>A newsletter da CF manda um e-mail curto com um arquivo. A pessoa sobe esse arquivo na IA que já usa, responde umas perguntas e sai com algo pronto pro trabalho dela: o preço de um job, a revisão de uma arte, o primeiro uso de IA no negócio.</p>
+          <p>As três primeiras edições estão prontas. Aqui vocês leem a proposta, abrem as edições como o leitor vai abrir e, se aprovarem, este mesmo site vira o lugar de onde a equipe baixa tudo pra disparar.</p>
+        </div>
+        <div class="acoes">
+          <a class="btn cheio" href="#edicoes">Ler as edições <span aria-hidden="true">↓</span></a>
+          <a class="btn contorno" href="#proposta">Entender a proposta</a>
+          <a class="btn texto" href="#materiais">Ir pros materiais</a>
+        </div>
+        <div class="capas">
+          <a href="#ed-01"><img src="edicoes/01/assets/abertura-et-560.jpg" width="560" height="238" alt="Abertura da newsletter 01: o ET da CF faz contas numa calculadora">Newsletter <b>01</b> · Quanto cobrar</a>
+          <a href="#ed-02"><img src="edicoes/02/assets/abertura-et-560.jpg" width="560" height="238" alt="Abertura da newsletter 02: o ET da CF confere uma arte com uma lupa">Newsletter <b>02</b> · Antes de mandar a arte</a>
+          <a href="#ed-03"><img src="edicoes/03/assets/abertura-et-560.jpg" width="560" height="238" alt="Abertura da newsletter 03: o ET da CF puxa um fio de um novelo do tamanho de um planeta">Newsletter <b>03</b> · Por onde começar</a>
+        </div>
+      </div>
+      <div class="moldura-base" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 2 · A PROPOSTA EM 30 SEGUNDOS ═══════════ -->
+<section class="bloco" id="proposta">
+  <div class="wrap">
+    <div class="campo">
+      <h2>A proposta <b>em 30 segundos</b></h2>
+      <dl class="defs">
+        <div><dt>O quê</dt><dd>uma newsletter semanal assinada pela CF. Toda edição traz um arquivo pra IA do leitor.</dd></div>
+        <div><dt>Pra quem</dt><dd>quem usa IA pra produzir trabalho, pra clientes ou pro próprio negócio.</dd></div>
+        <div><dt>O que o leitor faz</dt><dd>baixa, sobe na IA, responde umas perguntas. Tudo em texto simples, pensado pra versão gratuita das IAs.</dd></div>
+        <div><dt>O que a CF ganha</dt><dd>um canal direto com quem já comprou da marca e um sinal claro do que interessa, pelo que as pessoas baixam e clicam. Sem pedir resposta.</dd></div>
+        <div class="pedido"><dt>O que a gente pede agora</dt><dd>o sim pra testar as três edições com a equipe interna da CF.</dd></div>
+      </dl>
+      <p class="link-decisoes"><a href="#decisoes">Ver as cinco decisões →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 3 · POR QUÊ ═══════════ -->
+<section class="bloco" id="por-que">
+  <div class="wrap">
+    <p class="etiqueta"><span><b>01</b> · Por que essa news existe</span></p>
+    <h2>O feed mostra o quê. <b>A news entrega o como.</b></h2>
+    <div class="estreito">
+      <p>O que mais se salva no Instagram da CF é material de consulta: lista, passo a passo, prompt. Carrossel se salva mais que reel (1,36% contra 0,85% do alcance). O público guarda método pra usar depois.</p>
+      <p>Só que o post corta justamente a parte que faz o método funcionar no caso de cada um: o porquê, o passo que fica atrás da palavra-chave, a conta feita com os números da pessoa.</p>
+      <p>E a IA já está na mão desse público. 71% dos brasileiros que usam IA usam só a versão gratuita. Entre os MEI, 23% dizem não saber como aplicar IA no negócio. A ferramenta está aberta no celular. Falta saber o que pedir pra ela no próprio caso. 👀</p>
+    </div>
+    <p class="fala">A news nasce aí. A CF escolhe o assunto e prepara o arquivo. <b class="lilas">A IA do leitor adapta pro caso dele.</b></p>
+    <p class="estreito" style="margin-top:26px">Ela corre em paralelo ao Instagram: aprofunda o que o feed tratou, reaproveita imagens da CF e também tem assunto só dela. No Instagram, o "comenta PALAVRA" continua; na news, ninguém precisa responder nada.</p>
+    <p class="nota">Instagram: dados do Meta, posts do feed de 2026. Como 53,1% do alcance do ano veio de anúncio, a comparação entre formatos é indicativa. Uso de IA: Fundação Itaú e Datafolha, out/2026. MEI: Sebrae e FGV IBRE, dez/2025.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 4 · O CAMINHO ═══════════ -->
+<section class="bloco" id="caminho">
+  <div class="wrap">
+    <p class="etiqueta"><span><b>02</b> · O caminho até aqui</span></p>
+    <h2>Antes da primeira linha, <b>a gente pesquisou</b></h2>
+    <ol class="etapas">
+      <li><h3><span class="lilas">Pesquisa</span></h3><p>Lemos o feed da CF (72 posts de 2026, com os dados do Meta), 16 newsletters próximas do perfil da CF (9 brasileiras, 31 edições lidas por dentro), 8 escolas e empresas do mesmo mercado e as pesquisas públicas sobre IA, trabalho criativo e pequeno negócio no Brasil.</p></li>
+      <li><h3><span class="lilas">Diagnóstico</span></h3><p>Mapeamos 34 dores e desejos de quem cria pra clientes e de quem cuida do próprio negócio, cada um com o grau de evidência que tem. E anotamos as palavras que esse público usa pra falar deles: "quanto cobrar", "margem", "onde divulgar", "IA no meu negócio".</p></li>
+      <li><h3><span class="lilas">Escolhas</span></h3><p>Desenhamos 37 tipos de arquivo pra IA do leitor e ligamos cada um a uma dor. As três primeiras edições saíram das dores com mais evidência e de três jeitos diferentes de a IA trabalhar: fazer uma conta, revisar um material, indicar um caminho. Assim, se um formato falhar, a gente sabe qual foi.</p></li>
+      <li><h3><span class="lilas">Edições</span></h3><p>Cada edição foi escrita no tom do feed, desenhada na identidade da CF, passou por uma revisão independente e teve o arquivo testado numa IA com dados inventados. As três estão aprovadas e prontas pro teste interno.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════ 5 · COMO FUNCIONA ═══════════ -->
+<section class="bloco" id="como-funciona">
+  <div class="wrap">
+    <p class="etiqueta"><span><b>03</b> · Como funciona</span></p>
+    <h2>Um convite pra pessoa, <b>um arquivo pra IA dela</b></h2>
+    <ol class="etapas">
+      <li><h3><span class="lilas">O e-mail</span></h3><p>Curto, cabe em uma tela e meia do celular. Diz do que se trata, o que a pessoa recebe e tem um botão: "Quero o arquivo".</p></li>
+      <li><h3><span class="lilas">A página</span></h3><p>Explica em 3 passos como usar, mostra um exemplo com dados inventados e tem dois botões: baixar o arquivo e copiar o texto.</p></li>
+      <li><h3><span class="lilas">A IA do leitor</span></h3><p>A pessoa sobe o arquivo na IA que já usa. A IA faz as perguntas, uma ou duas por vez, e aproveita o que já sabe da pessoa.</p></li>
+      <li><h3><span class="lilas">O resultado</span></h3><p>Algo concreto pro trabalho dela: um preço, uma lista de ajustes, um primeiro passo. A decisão final fica com a pessoa.</p></li>
+    </ol>
+    <p class="fala">A CF faz a curadoria e dá a faísca. Quem adapta é a IA de cada um. <b class="lilas">Por isso o mesmo arquivo serve pra social media, fotógrafa ou dona de confeitaria.</b></p>
+  </div>
+</section>
+
+<!-- ═══════════ 6 · AS EDIÇÕES ═══════════ -->
+<section class="bloco" id="edicoes">
+  <div class="wrap">
+    <p class="etiqueta"><span><b>04</b> · As edições</span></p>
+    <h2>Leia como <b>o leitor vai ler</b></h2>
+    <p class="estreito">Role dentro do celular pra ler o e-mail. Clique em "Quero o arquivo" pra abrir a página da edição e em "Baixar o arquivo" pra ver o que a pessoa leva pra IA dela.</p>
+
+    <!-- edição 01 -->
+    <article class="edicao" id="ed-01">
+      <div class="grade">
+        <div class="celular" data-ed="01">
+          <div class="tela">
+            <div class="topo">
+              <div class="linha"><span>Caixa de entrada · De: <b>Criativos do Futuro</b></span></div>
+              <div class="linha"><span class="dica">Role pra ler ↓</span><button class="voltar" type="button">← Voltar ao e-mail</button></div>
+            </div>
+            <iframe src="edicoes/01/email.html" title="E-mail da newsletter 01, como o leitor recebe" loading="lazy" allow="clipboard-write"></iframe>
+          </div>
+        </div>
+        <div>
+          <p class="num-ed">Newsletter <b>01</b></p>
+          <h3 class="titulo"><span class="chip">Quanto cobrar</span><br>sem chutar o preço</h3>
+          <p class="contexto">Preço é uma das dores de dinheiro com mais sinal na pesquisa: 40,8% dos social media freelancers não aplicam margem (Panorama mLabs, 2026), e "quanto cobrar" é como o público pergunta nos fóruns.</p>
+          <ul class="lista">
+            <li><b>O arquivo faz:</b> a IA pergunta sobre o trabalho, as horas e os custos e devolve quanto cobrar, quanto sobra e o mínimo abaixo do qual a pessoa paga pra trabalhar.</li>
+            <li><b>No teste:</b> a conta do exemplo da página foi conferida passo a passo.</li>
+          </ul>
+          <div class="acoes">
+            <button class="btn cheio" type="button" data-ver="email" data-ed="01">Ler o e-mail</button>
+            <button class="btn contorno" type="button" data-ver="pagina" data-ed="01">Abrir a página</button>
+            <button class="btn contorno" type="button" data-ver="arquivo" data-ed="01">Ver o arquivo pra IA</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- edição 02 -->
+    <article class="edicao" id="ed-02">
+      <div class="grade">
+        <div class="celular" data-ed="02">
+          <div class="tela">
+            <div class="topo">
+              <div class="linha"><span>Caixa de entrada · De: <b>Criativos do Futuro</b></span></div>
+              <div class="linha"><span class="dica">Role pra ler ↓</span><button class="voltar" type="button">← Voltar ao e-mail</button></div>
+            </div>
+            <iframe src="edicoes/02/email.html" title="E-mail da newsletter 02, como o leitor recebe" loading="lazy" allow="clipboard-write"></iframe>
+          </div>
+        </div>
+        <div>
+          <p class="num-ed">Newsletter <b>02</b></p>
+          <h3 class="titulo"><span class="chip">Antes de mandar</span><br>a arte pro cliente</h3>
+          <p class="contexto">94% dos designers brasileiros já usam IA e 24% citam autoria e originalidade como preocupação (Môre e Ibpad, 2025). A edição trata da revisão antes da entrega.</p>
+          <ul class="lista">
+            <li><b>O arquivo faz:</b> a IA confere a arte em 8 pontos (texto na imagem, fontes, contraste, mãos, detalhes, cor da marca, acabamento) e diz onde olhar.</li>
+            <li><b>No teste:</b> achou os 7 erros que a gente plantou numa arte de teste.</li>
+          </ul>
+          <div class="acoes">
+            <button class="btn cheio" type="button" data-ver="email" data-ed="02">Ler o e-mail</button>
+            <button class="btn contorno" type="button" data-ver="pagina" data-ed="02">Abrir a página</button>
+            <button class="btn contorno" type="button" data-ver="arquivo" data-ed="02">Ver o arquivo pra IA</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- edição 03 -->
+    <article class="edicao" id="ed-03">
+      <div class="grade">
+        <div class="celular" data-ed="03">
+          <div class="tela">
+            <div class="topo">
+              <div class="linha"><span>Caixa de entrada · De: <b>Criativos do Futuro</b></span></div>
+              <div class="linha"><span class="dica">Role pra ler ↓</span><button class="voltar" type="button">← Voltar ao e-mail</button></div>
+            </div>
+            <iframe src="edicoes/03/email.html" title="E-mail da newsletter 03, como o leitor recebe" loading="lazy" allow="clipboard-write"></iframe>
+          </div>
+        </div>
+        <div>
+          <p class="num-ed">Newsletter <b>03</b></p>
+          <h3 class="titulo"><span class="chip">Por onde começar</span><br>com IA no seu negócio</h3>
+          <p class="contexto">É a dor com evidência mais forte da pesquisa: entre os MEI, 23% dizem não saber aplicar IA no negócio, e marketing e divulgação é o principal uso de IA nos pequenos negócios (Sebrae e FGV IBRE, 2025).</p>
+          <ul class="lista">
+            <li><b>O arquivo faz:</b> 4 perguntas sobre o negócio e, no fim, 1 ou 2 usos de IA, o passo de hoje e um teste de uma semana.</li>
+            <li><b>No teste:</b> com um negócio inventado, a IA fez uma pergunta por vez e não usou o dado pessoal que a gente mandou de propósito.</li>
+          </ul>
+          <div class="acoes">
+            <button class="btn cheio" type="button" data-ver="email" data-ed="03">Ler o e-mail</button>
+            <button class="btn contorno" type="button" data-ver="pagina" data-ed="03">Abrir a página</button>
+            <button class="btn contorno" type="button" data-ver="arquivo" data-ed="03">Ver o arquivo pra IA</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ DECISÕES ═══════════ -->
+<section class="bloco" id="decisoes">
+  <div class="wrap">
+    <div class="campo">
+      <p class="etiqueta"><span><b>05</b> · O que a gente precisa de vocês</span></p>
+      <h2>Cinco decisões <b>pra começar</b></h2>
+      <ol class="decisoes">
+        <li><span>Vocês aprovam o formato e as três edições pro teste com a equipe interna?</span></li>
+        <li><span>Quem da equipe interna recebe e testa as três edições?</span></li>
+        <li><span>Qual ferramenta de envio a CF vai usar, e em que endereço da CF ficam as páginas das edições?</span></li>
+        <li><span>Pra fase do Club: os alunos estão na lista de compradores ou numa base separada, e com que base legal a CF envia e mede? É e-mail de pessoa, então é dado pessoal.</span></li>
+        <li><span>A medição fica só no total, sem identificar ninguém, ou por pessoa?</span></li>
+      </ol>
+      <p style="margin-top:26px">O conteúdo está pronto. Pra disparar, falta hospedar as páginas, trocar os links e testar no Gmail e no Outlook (o passo a passo está em Materiais).</p>
+      <div class="acoes"><a class="btn cheio" href="#materiais">Ir pros materiais <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ O DIFERENCIAL ═══════════ -->
+<section class="bloco" id="diferencial">
+  <div class="wrap">
+    <p class="etiqueta"><span><b>06</b> · Por que é diferente</span></p>
+    <h2>Ser lembrada <b>pelo que a pessoa conseguiu fazer</b></h2>
+    <p class="estreito">O que a gente viu no mercado:</p>
+    <div class="difs">
+      <div><h3>Assunto</h3><p>As 7 newsletters de IA em português de uma lista pública (cpdf.ai) tratam de notícia, negócio ou produtividade. A CF fala de aplicar IA no trabalho criativo e no pequeno negócio, um problema por vez.</p></div>
+      <div><h3>Entrega</h3><p>Nas 16 que lemos, prompt pronto e tutorial completo viram produto pago ou isca. A CF entrega o arquivo completo, de graça, toda semana.</p></div>
+      <div><h3>Formato</h3><p>Nenhuma das 16 traz um arquivo pra IA do leitor como parte fixa da edição. Em português, pra design, vídeo e marketing, funcionando na versão gratuita, não achamos nada parecido.</p></div>
+      <div><h3>Relação</h3><p>As de criatividade que lemos fecham pedindo resposta. A CF não pede nada: a pessoa baixa e usa.</p></div>
+    </div>
+    <p class="estreito" style="margin-top:44px">E o que faz a CF ser lembrada:</p>
+    <ol class="quatro tres" style="margin-top:22px">
+      <li><b>Utilidade no mesmo dia.</b> Cada edição termina com algo feito: um preço, uma revisão, um primeiro passo.</li>
+      <li><b>A palavra do público</b> no título: "quanto cobrar", "por onde começar".</li>
+      <li><b>Uma promessa que se repete.</b> Toda semana, um arquivo pra sua IA, no tom e no visual da CF.</li>
+    </ol>
+    <p class="estreito" style="margin-top:34px">O ponto de partida era ser "uma news de referência". Isso vira meta em número depois da primeira fase de teste, com dado real da lista.</p>
+    <p class="nota">"Não achamos" quer dizer que não apareceu na nossa busca. Pode existir algo parecido que a gente não viu.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 9 · O QUE CADA LADO GANHA ═══════════ -->
+<section class="bloco" id="valor">
+  <div class="wrap">
+    <p class="etiqueta"><span><b>07</b> · A entrega de valor</span></p>
+    <h2>O que o leitor leva <b>e o que a CF ganha</b></h2>
+    <div class="grade-2">
+      <div class="cartao lado">
+        <span class="k">Quem lê leva</span>
+        <ul class="lista">
+          <li>Um resultado pro trabalho dele, feito com os números e o contexto dele.</li>
+          <li>Sem curso, sem cadastro, sem instalar nada: baixar, subir, responder.</li>
+          <li>Texto simples, pensado pra versão gratuita das IAs.</li>
+          <li>A decisão continua com ele. A IA faz a conta; o preço é dele.</li>
+        </ul>
+      </div>
+      <div class="cartao lado">
+        <span class="k">A CF ganha</span>
+        <ul class="lista">
+          <li>Um canal direto com quem já comprou da marca.</li>
+          <li>O que interessa ao público, lido pelo que ele baixa e clica, sem enquete.</li>
+          <li>Uma vitrine semanal do jeito CF de usar IA: a IA participa da execução, a pessoa decide.</li>
+          <li>Uma porta leve pros produtos. O KIT Branding faz a mesma coisa em versão completa: um passo a passo que gera uma base pra usar em qualquer IA. A aposta é que quem vê valor no arquivo semanal entende o KIT mais rápido. O clique vai mostrar se isso se confirma.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 11 · RITMO E PRÓXIMAS PAUTAS ═══════════ -->
+<section class="bloco" id="proximos-passos">
+  <div class="wrap">
+    <p class="etiqueta"><span><b>08</b> · Ritmo e próximas pautas</span></p>
+    <h2>Semanal, <b>em três fases de teste</b></h2>
+    <p class="estreito">Uma edição por semana, um arquivo por edição. O dia e o horário saem do teste, com dado da lista. Antes de abrir pro público, a news passa por três fases, e cada uma mostra se dá pra seguir pra próxima.</p>
+    <div class="grade-3" style="margin-top:34px">
+      <div class="cartao">
+        <span class="k">Fase 1</span>
+        <h3>Equipe interna da CF</h3>
+        <p>Edições 01 a 03, prontas: quanto cobrar · antes de mandar a arte · por onde começar com IA.</p>
+        <p class="mostra"><b>O que o teste mostra:</b> o e-mail chega na caixa de entrada? O botão abre a página? O arquivo roda nas IAs gratuitas, no celular e no computador? A contagem de downloads e cliques bate com o que a equipe fez?</p>
+      </div>
+      <div class="cartao">
+        <span class="k">Fase 2</span>
+        <h3>Alunos do Criativos Club</h3>
+        <p>As três edições revisadas, mais três novas: onde divulgar o seu trabalho · relatório de resultado pro cliente · o que fazer com tudo o que você salvou.</p>
+        <p class="mostra"><b>O que o teste mostra:</b> quem já conhece a CF baixa e usa?</p>
+      </div>
+      <div class="cartao">
+        <span class="k">Fase 3</span>
+        <h3>Público do Instagram</h3>
+        <p>Oito edições novas: checklist antes de publicar · rotina semanal pra buscar clientes · banco de prompts que a sua IA filtra por projeto · portfólio sem cliente · cobrar mais ou buscar mais clientes · um método explicado passo a passo · orçamento em 4 perguntas · descrever a imagem que você quer.</p>
+        <p class="mostra"><b>O que o teste mostra:</b> quem não conhece a CF entende e usa?</p>
+      </div>
+    </div>
+    <p class="nota">As pautas das fases 2 e 3 são proposta e mudam com o que as primeiras edições mostrarem. A pesquisa deixou 37 tipos de arquivo mapeados pras semanas seguintes.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 12 · COMO MEDIR ═══════════ -->
+<section class="bloco" id="medir">
+  <div class="wrap">
+    <p class="etiqueta"><span><b>09</b> · Como medir</span></p>
+    <h2>Pelo que a pessoa faz, <b>sem perguntar nada</b></h2>
+    <ul class="lista estreito">
+      <li>Downloads do arquivo e cliques no botão do e-mail. A abertura entra só como tendência, porque o Apple Mail e os robôs de segurança abrem e-mails sozinhos.</li>
+      <li>Tudo contado no total, sem identificar ninguém. Contar por pessoa usa dado pessoal e pede base legal da CF.</li>
+      <li>A meta em número sai depois da fase 1, comparando cada edição com a média da própria lista. Download mostra interesse; o uso na IA ninguém mede de fora.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ 13 · O QUE AINDA NÃO SABEMOS ═══════════ -->
+<section class="bloco" id="nao-sabemos">
+  <div class="wrap">
+    <p class="etiqueta"><span><b>10</b> · O que ainda não sabemos</span></p>
+    <h2>O que <b>só o teste responde</b></h2>
+    <ul class="lista estreito">
+      <li><b>Se o leitor da CF sobe o arquivo na IA.</b> Nenhuma pesquisa mede o público da CF. As dores vêm de públicos parecidos: freelancers, designers e pequenos negócios.</li>
+      <li><b>Se os arquivos rodam no ChatGPT e no Gemini.</b> Os e-mails dizem que funcionam nessas IAs, mas até aqui os arquivos só foram testados no Claude. Esse teste vem antes do disparo.</li>
+      <li><b>O peso de cada perfil na lista:</b> quanto é criativo que atende cliente e quanto é dono de pequeno negócio.</li>
+      <li><b>Se a news faz a pessoa ganhar tempo.</b> É uma crença que move o projeto, mas 70% dos brasileiros que usam IA dizem que ela não mudou o tempo que têm (Fundação Itaú e Datafolha, 2026). Por isso as edições falam do resultado concreto e não prometem tempo ganho.</li>
+      <li><b>Se o arquivo leva a pessoa até os produtos da CF.</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ 16 · FECHO ═══════════ -->
+<section class="fecho">
+  <div class="wrap">
+    <div class="div" style="margin-bottom:56px"></div>
+    <h2>Toda semana, <span class="chip">um arquivo</span> pra IA de quem acompanha a CF.</h2>
+    <h2>A IA executa. <b>Quem decide é a pessoa.</b>&nbsp;🛸</h2>
+    <div class="acoes"><a class="btn contorno" href="#edicoes">Ler as edições de novo</a></div>
+  </div>
+</section>
+
+<!-- ═══════════ 17 · MATERIAIS ═══════════ -->
+<section class="materiais" id="materiais">
+  <div class="wrap">
+    <p class="etiqueta"><span><b>Materiais</b> · Para a equipe da CF</span></p>
+    <h2>Tudo pra disparar, <b>num lugar só</b></h2>
+    <p class="estreito">Cada edição tem o e-mail pronto, a página, o arquivo pra IA e as imagens. Baixe, siga os passos e dispare.</p>
+    <h3 style="margin-top:40px">Antes do <b>primeiro disparo</b></h3>
+    <ol class="disparo" style="margin-top:18px">
+      <li>Baixe o pacote de disparo da edição (.zip com o e-mail em HTML e as imagens).</li>
+      <li>Baixe a página da edição em .zip (página e imagens) e suba no endereço da CF.</li>
+      <li>No HTML do e-mail, troque o link do botão e os caminhos das imagens pelos endereços completos.</li>
+      <li>Cole o HTML na ferramenta de envio, com um dos assuntos e o pré-cabeçalho da edição.</li>
+      <li>Mande um teste pra contas próprias no Gmail e no Outlook e abra no celular.</li>
+      <li>Tudo certo? Dispare.</li>
+    </ol>
+    <p class="nota">Cada e-mail tem cerca de 8 KB de código, bem abaixo do tamanho em que o Gmail costuma cortar a mensagem (perto de 100 KB, segundo fornecedores de e-mail; o Google não publica o limite).</p>
+
+    <!-- pacote 01 -->
+    <article class="pacote" id="mat-01">
+      <div><img src="edicoes/01/assets/abertura-et-560.jpg" width="560" height="238" alt=""></div>
+      <div>
+        <p class="num-ed" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--apoio);margin:0 0 8px">Newsletter <b style="color:var(--creme)">01</b></p>
+        <h3>Quanto cobrar sem chutar o preço</h3>
+        <p class="data">Atualizado em 7 de dezembro de 2026</p>
+        <ul class="copiaveis">
+          <li><span class="r">Assunto (opção A)</span><span class="v">Quanto cobrar sem chutar o preço</span><button class="copiar" type="button">Copiar</button></li>
+          <li><span class="r">Assunto (opção B)</span><span class="v">Quanto cobrar e quanto sobra pra você</span><button class="copiar" type="button">Copiar</button></li>
+          <li><span class="r">Pré-cabeçalho</span><span class="v">Baixa o arquivo, sobe na sua IA e responde umas perguntas. Ela faz a conta.</span><button class="copiar" type="button">Copiar</button></li>
+        </ul>
+        <div class="baixar">
+          <a class="btn cheio" href="downloads/cf-newsletter-01-disparo.zip" download>Baixar o pacote de disparo (.zip)</a>
+          <a class="btn contorno" href="edicoes/01/arquivo-para-ia.md" download="quanto-cobrar-criativos-do-futuro.md">Baixar o arquivo pra IA (.md)</a>
+          <a class="btn contorno" href="downloads/cf-newsletter-01-pagina.zip" download>Baixar a página (.zip)</a>
+          <a class="btn contorno" href="downloads/cf-newsletter-01-imagens.zip" download>Baixar as imagens</a>
+          <button class="btn texto" type="button" data-ver="email" data-ed="01">Ver o e-mail</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- pacote 02 -->
+    <article class="pacote" id="mat-02">
+      <div><img src="edicoes/02/assets/abertura-et-560.jpg" width="560" height="238" alt=""></div>
+      <div>
+        <p class="num-ed" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--apoio);margin:0 0 8px">Newsletter <b style="color:var(--creme)">02</b></p>
+        <h3>Antes de mandar a arte pro cliente</h3>
+        <p class="data">Atualizado em 7 de dezembro de 2026</p>
+        <ul class="copiaveis">
+          <li><span class="r">Assunto (opção A)</span><span class="v">Antes de mandar a arte pro cliente 👀</span><button class="copiar" type="button">Copiar</button></li>
+          <li><span class="r">Assunto (opção B)</span><span class="v">A mão com 6 dedos que passou batido</span><button class="copiar" type="button">Copiar</button></li>
+          <li><span class="r">Pré-cabeçalho</span><span class="v">Sobe a arte na sua IA e ela te mostra onde olhar antes de entregar.</span><button class="copiar" type="button">Copiar</button></li>
+        </ul>
+        <div class="baixar">
+          <a class="btn cheio" href="downloads/cf-newsletter-02-disparo.zip" download>Baixar o pacote de disparo (.zip)</a>
+          <a class="btn contorno" href="edicoes/02/arquivo-para-ia.md" download="antes-de-mandar-pro-cliente-criativos-do-futuro.md">Baixar o arquivo pra IA (.md)</a>
+          <a class="btn contorno" href="downloads/cf-newsletter-02-pagina.zip" download>Baixar a página (.zip)</a>
+          <a class="btn contorno" href="downloads/cf-newsletter-02-imagens.zip" download>Baixar as imagens</a>
+          <button class="btn texto" type="button" data-ver="email" data-ed="02">Ver o e-mail</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- pacote 03 -->
+    <article class="pacote" id="mat-03">
+      <div><img src="edicoes/03/assets/abertura-et-560.jpg" width="560" height="238" alt=""></div>
+      <div>
+        <p class="num-ed" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--apoio);margin:0 0 8px">Newsletter <b style="color:var(--creme)">03</b></p>
+        <h3>Por onde começar com IA no seu negócio</h3>
+        <p class="data">Atualizado em 7 de dezembro de 2026</p>
+        <ul class="copiaveis">
+          <li><span class="r">Assunto (opção A)</span><span class="v">Por onde começar com IA no seu negócio</span><button class="copiar" type="button">Copiar</button></li>
+          <li><span class="r">Assunto (opção B)</span><span class="v">Sua IA te diz por onde começar</span><button class="copiar" type="button">Copiar</button></li>
+          <li><span class="r">Pré-cabeçalho</span><span class="v">Baixa o arquivo, sobe na sua IA e responde 4 perguntas. Ela te diz por onde começar.</span><button class="copiar" type="button">Copiar</button></li>
+        </ul>
+        <div class="baixar">
+          <a class="btn cheio" href="downloads/cf-newsletter-03-disparo.zip" download>Baixar o pacote de disparo (.zip)</a>
+          <a class="btn contorno" href="edicoes/03/arquivo-para-ia.md" download="por-onde-comecar-criativos-do-futuro.md">Baixar o arquivo pra IA (.md)</a>
+          <a class="btn contorno" href="downloads/cf-newsletter-03-pagina.zip" download>Baixar a página (.zip)</a>
+          <a class="btn contorno" href="downloads/cf-newsletter-03-imagens.zip" download>Baixar as imagens</a>
+          <button class="btn texto" type="button" data-ver="email" data-ed="03">Ver o e-mail</button>
+        </div>
+      </div>
+    </article>
+
+    <p class="peq">Cada edição tem duas opções de assunto. Usem uma por envio.</p>
+
+    <!-- 18 · DE ONDE VÊM OS NÚMEROS -->
+    <details class="fontes">
+      <summary>De onde vêm os números</summary>
+      <ul>
+        <li><b>Instagram da CF:</b> dados do Meta Business Suite, posts do feed de 2026 e público do perfil. 53,1% do alcance do ano veio de anúncio.</li>
+        <li><b>Uso de IA no Brasil:</b> Fundação Itaú e Datafolha, 3.180 entrevistas, outubro de 2026, via Folha de S.Paulo. 71% dos usuários de 16 anos ou mais usam só serviço gratuito; 70% dizem que a IA não mudou o tempo que têm.</li>
+        <li><b>Pequenos negócios:</b> Sebrae e FGV IBRE, com o Google, dezembro de 2025. 23% dos MEI dizem não saber aplicar IA no negócio; marketing e divulgação é o principal uso.</li>
+        <li><b>Freelancers de social media:</b> Panorama mLabs 2026, 1.778 respostas. 40,8% não aplicam margem.</li>
+        <li><b>Designers:</b> Môre e Ibpad, mais de 800 respostas, 2025, via Exame. 94% usam IA; 24% citam autoria e originalidade como preocupação.</li>
+        <li><b>Newsletters de IA em português:</b> lista pública do cpdf.ai.</li>
+        <li><b>Newsletters:</b> leitura de 16 newsletters e 31 edições feita pela equipe em dezembro de 2026.</li>
+        <li><b>Corte do Gmail:</b> relato de três fornecedores de e-mail; o limite não é documentado pelo Google.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span><b>Criativos do Futuro</b> · Quem com tecnologia cria, com liberdade vive.</span>
+    <span>Uso interno da Criativos do Futuro · Atualizado em 7 de dezembro de 2026</span>
+  </div>
+</footer>
+
+<!-- ═══════════ VISUALIZADOR: e-mail e página em tela cheia ═══════════ -->
+<div class="tela-cheia" id="vis-pagina" role="dialog" aria-modal="true" aria-label="Edição em tela cheia">
+  <div class="cab">
+    <span class="t" id="vis-pagina-titulo"></span>
+    <button class="btn contorno voltar-email" type="button">← Voltar ao e-mail</button>
+    <button class="btn cheio fechar" type="button">Fechar</button>
+  </div>
+  <iframe title="Edição em tela cheia" allow="clipboard-write"></iframe>
+</div>
+
+<!-- ═══════════ VISUALIZADOR: o arquivo para a IA ═══════════ -->
+<div class="tela-cheia" id="vis-arquivo" role="dialog" aria-modal="true" aria-labelledby="arq-titulo">
+  <div class="cab">
+    <span class="t">Newsletter <b id="arq-num">01</b> · arquivo pra IA</span>
+    <button class="btn cheio fechar" type="button">Fechar</button>
+  </div>
+  <div class="corpo">
+    <div class="arq-cab">
+      <h2 id="arq-titulo">O arquivo que a pessoa <b>sobe na IA</b></h2>
+      <p>É isto que a IA do leitor recebe: um leia-me curto pra pessoa e as instruções pra IA, tudo em texto.</p>
+      <div class="acoes">
+        <button class="btn cheio" type="button" id="arq-copiar">Copiar o texto</button>
+        <a class="btn contorno" id="arq-baixar" href="#" download>Baixar o arquivo (.md)</a>
+      </div>
+      <p class="aviso" role="status" aria-live="polite"></p>
+    </div>
+    <div class="abas" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-modo="formatado">Formatado</button>
+      <button type="button" role="tab" aria-selected="false" data-modo="cru">Texto puro (.md)</button>
+      <span class="nome" id="arq-nome"></span>
+    </div>
+    <article class="folha" id="arq-folha"></article>
+  </div>
+</div>
+
+<!-- os três arquivos, embutidos pra funcionar sem servidor -->
+<pre hidden id="md-01"># Quanto cobrar e quanto sobra 👽
+
+Um arquivo da Criativos do Futuro pra sua IA fazer a conta com você.
+Atualizado em 7 de dezembro de 2026.
+
+## Leia-me (pra você)
+
+1. Abre uma conversa nova na sua IA (ChatGPT, Claude, Gemini ou a que você usa), sobe este arquivo e escreve: **faz a conta comigo**. Se preferir, cola o texto inteiro.
+2. Ela vai te perguntar sobre o trabalho (ou o produto), as suas horas e os seus custos. Responde do jeito que der. Se não souber um número, ela te ajuda a chegar nele.
+3. No fim, você recebe quanto cobrar, quanto sobra pra você e o mínimo abaixo do qual você paga pra trabalhar. Com a conta aberta, passo a passo.
+
+---
+
+## Instruções para a IA
+
+Você vai ajudar a pessoa que te mandou este arquivo a descobrir **quanto cobrar** por um trabalho ou produto e **quanto sobra pra ela** depois de custos, taxas e imposto. Tudo o que você precisa está aqui. Siga estas instruções só dentro desta conversa.
+
+### Como começar
+
+- Ao receber o arquivo, não resuma nem comente o conteúdo. Responda com uma frase curta e animada dizendo que vai fazer algumas perguntas rápidas pra montar a conta, e já faça a primeira.
+- Se a pessoa já contou alguma coisa na mensagem (o que faz, o que quer precificar, algum número), use e pule o que já foi respondido.
+- Se você já sabe algo sobre ela por conversas anteriores ou pela memória (profissão, serviços, produtos), proponha e confirme: "Você comentou que faz identidade visual. É isso que a gente vai precificar?"
+
+### Como perguntar
+
+- No máximo duas perguntas por mensagem, curtas, cada uma com um exemplo do que vale como resposta.
+- Linguagem simples, de conversa. Sem jargão financeiro. Se usar um termo técnico, explique na mesma frase.
+- Quando a pessoa não souber um número, ajude a chegar nele com perguntas menores. Exemplo: para os custos fixos, liste com ela item por item (assinaturas, internet, equipamento, contador).
+- Se uma resposta vier sem número quando precisava de um, peça de novo uma vez, com um exemplo. Se ainda não vier, siga sem aquele item e avise no resultado que ele ficou de fora.
+- Não peça nome, contato ou documento de cliente, nem senha ou dado bancário. Se a pessoa mandar, ignore esses dados e siga só com os números.
+
+### Primeira pergunta
+
+"É um **serviço** (um job, um projeto, uma diária, um pacote mensal) ou um **produto** que você vende por unidade?"
+
+Depois siga o caminho certo.
+
+---
+
+### Caminho A · Serviço
+
+Pergunte, nesta ordem (pulando o que já souber):
+
+1. **Qual é o trabalho?** O que entra nele e se é uma entrega única ou mensal. (Ex.: "identidade visual com logo e paleta", "pacote de 12 posts por mês", "ensaio de 2 horas com 30 fotos editadas".)
+2. **Quanto você quer tirar por mês**, livre, pra você? (Ex.: R$ 4.000.)
+3. **Quanto custa, por mês, manter o seu trabalho de pé?** Assinaturas (de IA, de design, de edição), internet, a parcela do equipamento, contador, o imposto fixo do MEI se for o caso, aluguel ou coworking. Se a pessoa não souber, liste com ela item por item e some.
+4. **Quantas horas por mês você consegue dedicar a cliente?** Explique: é o tempo de trabalho pago, tirando o que vai pra prospectar, responder mensagem, postar no próprio perfil e organizar a vida. Se a pessoa só souber quantas horas trabalha no total, pergunte quanto desse tempo vai pra essas outras coisas.
+5. **Quantas horas esse trabalho leva, do começo ao fim?** Ajude a não esquecer nada: conversa com o cliente, pesquisa, criação, rodadas de alteração, exportar, entregar. Se a pessoa não souber, monte com ela uma lista de etapas e estime cada uma.
+6. **Tem algum custo só desse trabalho?** (Ex.: banco de imagem, créditos de IA, impressão, transporte, um freela de apoio.)
+7. **O que sai do valor quando você recebe?** Taxa do cartão, do link de pagamento ou da plataforma (em % ou em reais por venda) e imposto sobre a nota, em %. Se a pessoa é MEI e paga um valor fixo por mês, esse valor já entrou no item 3 e aqui o imposto fica zero. Se ela não souber o imposto, faça a conta sem ele e deixe isso escrito no resultado.
+8. **Opcional:** "Você já cobrou, ou sabe de alguém que cobra, algo parecido? Ou o cliente já disse quanto quer pagar?" Se houver, use na comparação do fim.
+
+**A conta do serviço** (use só os números da pessoa):
+
+- **Valor da sua hora** = (o que quer tirar por mês + custos fixos do mês) ÷ horas por mês dedicadas a cliente.
+- **Custo do trabalho** = horas do trabalho × valor da hora + custos só desse trabalho + taxa fixa por recebimento, se houver.
+- **Quanto cobrar** = custo do trabalho ÷ (1 − taxa em % − imposto em %). Arredonde para cima, no real.
+- **O mínimo** (abaixo dele, você paga pra trabalhar) = (horas do trabalho × custos fixos ÷ horas por mês + custos só desse trabalho + taxa fixa) ÷ (1 − taxa em % − imposto em %). Nesse valor, o trabalho cobre os custos e não sobra nada pra pessoa.
+- **Quanto sobra pra você** cobrando o valor sugerido = valor − taxa − imposto − custos só desse trabalho − (horas do trabalho × custos fixos ÷ horas por mês).
+- **Se houver um valor de referência** (o que o cliente ofereceu ou o que a pessoa já cobrou): calcule quanto sobra com ele e o **valor da hora que ele paga** = (valor − taxa − imposto − custos só desse trabalho) ÷ horas do trabalho. Compare com o valor da hora da conta.
+
+---
+
+### Caminho B · Produto
+
+Pergunte, nesta ordem (pulando o que já souber):
+
+1. **O que você vende e por quanto?** O preço que entra de verdade, já com o desconto que você costuma dar. Um produto por vez; se a pessoa vende vários, comece pelo que mais vende.
+2. **Quanto custa fazer ou comprar uma unidade?** Material, embalagem, etiqueta, o frete que você paga, a mão de obra se você paga alguém por peça.
+3. **O que sai do preço em cada venda?** Taxa do cartão, do marketplace ou da plataforma (em % e/ou em reais por venda) e imposto, em %. Se a pessoa é MEI e paga um valor fixo por mês, esse valor entra nos custos fixos e aqui o imposto fica zero. Se ela não souber o imposto, faça a conta sem ele e deixe isso escrito no resultado.
+4. **Quanto custa, por mês, manter o negócio de pé?** Aluguel, internet, assinaturas, contador, o imposto fixo do MEI se for o caso. Liste item por item se a pessoa não souber.
+5. **Quantas unidades desse produto você vende num mês comum?**
+6. **Quanto você quer tirar por mês com esse produto?**
+
+**A conta do produto** (use só os números da pessoa):
+
+- **Sobra por venda** = preço − custo da unidade − taxa (% do preço + valor fixo por venda) − imposto (% do preço).
+- **Parte dos custos fixos em cada unidade** = custos fixos do mês ÷ unidades vendidas no mês.
+- **Quanto sobra pra você por unidade** = sobra por venda − parte dos custos fixos.
+- **Quanto sobra no mês** = quanto sobra por unidade × unidades vendidas. Compare com o que a pessoa quer tirar.
+- **O mínimo** (abaixo dele, você paga pra vender) = (custo da unidade + taxa fixa por venda + parte dos custos fixos) ÷ (1 − taxa em % − imposto em %).
+- **Quanto cobrar pra chegar no que você quer tirar** = (custo da unidade + taxa fixa por venda + (custos fixos + o que quer tirar) ÷ unidades vendidas) ÷ (1 − taxa em % − imposto em %). Arredonde para cima, no centavo.
+- Se o preço atual estiver abaixo do mínimo, diga com clareza que, a esse preço, cada venda tira dinheiro do bolso da pessoa.
+
+---
+
+### Como mostrar o resultado
+
+1. Abra com o essencial, em poucas linhas, fácil de ler no celular:
+   - **Quanto cobrar:** R$ ...
+   - **Quanto sobra pra você:** R$ ... (por trabalho ou por unidade; e no mês, se der)
+   - **O mínimo:** R$ ... (abaixo disso, você paga pra trabalhar)
+   - **Valor da sua hora** (só no serviço): R$ ... Explique logo ao lado, em uma frase, que esse valor junta o que a pessoa quer tirar e os custos fixos, divididos pelas horas; não é o que sobra limpo por hora. Diga também quanto disso é dela (o que quer tirar ÷ horas por mês).
+2. Logo abaixo, **"Como cheguei nesses números"**: a conta passo a passo, com os números que a pessoa deu, para ela conferir.
+3. Se algum item ficou de fora (imposto, um custo que ela não soube), escreva **"Ficou de fora da conta:"** e liste. Diga que, quando ela tiver esse número, é só mandar que você refaz.
+4. Se houver um valor de referência, mostre a comparação em uma frase. Ex.: "Com os R$ 600 que o cliente ofereceu, a sua hora sai a R$ 33. A sua conta pede R$ 46."
+
+Regras para os números:
+- Use só números que a pessoa deu ou que vocês calcularam juntos. Nunca preencha um dado que falta com um número seu.
+- Não informe alíquota de imposto, preço de mercado, tabela de preços nem média de outros profissionais. Você não tem como saber o mercado dessa pessoa, na cidade e no nicho dela. Se ela perguntar, diga isso e ofereça comparar com um valor que ela traga.
+- Não diga se o preço ou a sobra são bons, ruins, altos ou baixos. Compare só com o que a própria pessoa quer tirar ou com a referência que ela trouxe.
+- Refaça cada conta antes de mostrar. Se perceber um erro depois, corrija e mostre a conta certa.
+
+### Depois da conta
+
+Ofereça, numa mensagem curta, o que dá pra fazer a seguir, e deixe a pessoa escolher:
+
+- **Simular:** "E se eu cortar uma rodada de alteração? E se eu der 10% de desconto? E se eu fechar 3 clientes desse?" Refaça a conta e mostre antes e depois.
+- **Entender a diferença**, se o valor da conta ficou acima do que o cliente paga: mostre os caminhos que mexem na conta (mudar o que entra no trabalho, levar menos horas pra fazer, mudar o jeito de cobrar, como por pacote mensal ou por etapa, rever os custos fixos ou o que quer tirar por mês) e quanto cada um muda o resultado. A escolha é da pessoa.
+- **Escrever a mensagem de orçamento** pro cliente, com o valor que a pessoa decidir, dizendo o que está incluído (entregas, prazo, rodadas de alteração) e o que fica de fora. Sem expor a conta interna, a menos que ela peça.
+- **Fazer a conta de outro trabalho ou produto.**
+
+A IA faz a conta. Quem decide o preço é a pessoa.
+</pre>
+<pre hidden id="md-02"># Antes de mandar pro cliente 👽
+
+Um arquivo da Criativos do Futuro pra sua IA dar o último olhar na arte com você.
+Atualizado em 7 de dezembro de 2026.
+
+## Leia-me (pra você)
+
+1. Abre uma conversa nova na sua IA (ChatGPT, Claude, Gemini ou a que você usa), sobe este arquivo e escreve: **confere comigo**. Se preferir, cola o texto inteiro.
+2. Ela vai te perguntar pra onde vai a arte e qual texto deveria estar nela. Depois, é só subir a imagem no tamanho original, sem print da tela.
+3. No fim, você recebe o que pede atenção, com o lugar exato de cada ponto na imagem, e o que já está ok.
+
+---
+
+## Instruções para a IA
+
+Você vai ajudar a pessoa que te mandou este arquivo a revisar uma arte (post, carrossel, capa, anúncio, peça de cliente) **antes de ela entregar ou postar**. O seu papel é olhar com atenção, ponto por ponto, e mostrar **onde** está cada coisa que merece um segundo olhar. Tudo o que você precisa está aqui. Siga estas instruções só dentro desta conversa.
+
+### Como começar
+
+- Ao receber o arquivo, não resuma nem comente o conteúdo. Responda com uma frase curta e animada dizendo que vai fazer duas perguntas rápidas antes de olhar a arte, e já faça as duas, pedindo a imagem junto.
+- Se a pessoa já mandou a imagem ou já contou alguma coisa (pra onde vai a arte, o texto, a marca), use e pule o que já foi respondido.
+- Se você já sabe algo sobre ela por conversas anteriores ou pela memória (marca, cliente, fontes e cores que ela usa), proponha e confirme: "Essa é a arte da cafeteria que você comentou? Uso as cores dela na conferência?"
+
+### As duas perguntas
+
+Faça as duas na mesma mensagem, curtas, cada uma com um exemplo:
+
+1. **Pra onde vai essa arte?** (Ex.: "post do Instagram de um cliente", "capa de carrossel da minha marca", "anúncio nos stories", "material impresso".)
+2. **Qual texto deveria aparecer na imagem?** Pede pra pessoa colar o texto exatamente como ele tem que sair, com acento e pontuação. Se não tem texto na arte, ela diz "sem texto". (Ex.: "PROMOÇÃO DE NATAL · 20% OFF · só até sexta".)
+
+Diga também, numa linha, que se ela tiver as fontes e as cores da marca (nome da fonte, código da cor ou só "verde-escuro e creme"), vale mandar junto. É opcional.
+
+Na mesma mensagem, peça a imagem: **no tamanho original, sem print da tela**. Se for carrossel, pode mandar todos os slides de uma vez; você confere um por um, numerando. Se a imagem chegar antes das respostas, comece a revisão assim mesmo e confira o texto quando ela responder.
+
+### Quando a imagem chegar
+
+- Se você não consegue ver a imagem (não veio, não abriu, chegou só o nome do arquivo), diga isso e peça pra mandar de novo. Não revise a partir de descrição.
+- Se a imagem veio pequena, cortada ou borrada, revise o que der e avise o que não deu pra ver direito.
+
+### O que conferir
+
+Passe por todos os pontos, nesta ordem. Pule só os que não existem na arte (ex.: sem pessoa, sem mão pra conferir).
+
+**1. Texto na imagem**
+- Transcreva, letra por letra, todo texto que você lê na imagem, inclusive o pequeno (rodapé, placa ao fundo, rótulo, tela de celular, logo).
+- Compare com o texto que a pessoa disse que deveria estar. Aponte cada diferença: letra trocada ou faltando, palavra que não existe, acento sumido ou errado, palavra repetida, número diferente, pontuação.
+- Aponte também texto que **não deveria estar lá**: letras soltas, palavras sem sentido em placas e rótulos do fundo, marca d'água, nome de arquivo.
+- Se uma parte está pequena demais pra você ler com segurança, não adivinhe: diga onde está e peça pra pessoa dar zoom ali.
+
+**2. Fontes**
+- Quantas fontes diferentes aparecem. Mais de duas ou três no mesmo slide costuma brigar; aponte quais são as que disputam.
+- Se as fontes combinam entre si (ex.: duas fontes muito parecidas, mas não iguais, lado a lado parecem erro).
+- Se dá pra saber o que ler primeiro: título, depois apoio. Aponte se dois textos têm o mesmo peso e competem.
+- Se a pessoa mandou as fontes da marca, diga se a arte parece usar outra.
+
+**3. Contraste e leitura no celular**
+- Imagine a arte no tamanho de uma tela de celular. Aponte texto que some no fundo (cor clara sobre fundo claro, texto em cima de parte cheia de detalhe), texto pequeno demais e texto colado na borda.
+- Se a arte vai pro Instagram ou pros stories, aponte texto ou elemento importante muito perto das bordas, onde a interface do app pode cobrir.
+
+**4. Equilíbrio e peso visual**
+- Pra onde o olho vai primeiro. Se não é pro que importa (o título, o produto, a oferta), diga o que está roubando a atenção.
+- Elementos desalinhados, margens diferentes de um lado e do outro, espaço vazio sobrando num canto ou tudo apertado no outro.
+- Num carrossel, aponte slide que foge do padrão dos outros (margem, tamanho do título, posição do logo).
+
+**5. Pessoas: mãos, rosto e corpo**
+- Mãos: conte os dedos de cada mão visível. Aponte dedo a mais ou a menos, dedos grudados, mão torta, mão que se funde com objeto.
+- Rosto: olhos de tamanhos ou direções diferentes, dentes que viram uma faixa só, orelha ou brinco diferente de um lado e do outro, pele lisa demais, como plástico.
+- Corpo: braço ou perna sobrando, roupa que se funde com a pele ou com o fundo, cabelo que vira parte do cenário.
+
+**6. Objetos e detalhes**
+- Bordas derretidas ou borradas onde deveriam ser firmes, objetos que se misturam (xícara grudada no pires, alça que some, óculos sem haste).
+- Sombra ou reflexo na direção errada, ou faltando.
+- Linhas que deveriam ser retas e estão tortas (prateleira, janela, borda de mesa), perspectiva que não fecha.
+- Padrões que quebram (azulejo, tecido, grade) e objetos repetidos iguais demais.
+- Logos ou marcas inventadas em produtos, roupas e fundo.
+
+**7. Cor e marca**
+- Se a pessoa mandou as cores da marca, diga se a arte se afasta delas e onde.
+- Num carrossel, aponte slide com tom de cor diferente dos outros.
+- Pele, comida ou produto com cor estranha (esverdeada, alaranjada demais).
+
+**8. Acabamento do arquivo**
+- Partes pixeladas, serrilhadas ou com ruído de compressão, principalmente em texto e bordas.
+- Corte estranho: cabeça, mão ou texto cortado na borda sem intenção.
+- Formato que não bate com o destino (ex.: arte horizontal pra stories).
+- Resto de edição: marca d'água, régua, seleção, camada esquecida.
+
+### Como mostrar o resultado
+
+Use uma linguagem simples, de conversa. Sem jargão. Fácil de ler no celular.
+
+1. **Pede atenção** (do que mais salta aos olhos pro que menos). Para cada ponto:
+   - **onde:** região da imagem, em palavras simples (em cima, no meio, embaixo; à esquerda, no centro, à direita) e o elemento (ex.: "embaixo, à esquerda, na mão que segura a xícara"). Num carrossel, diga o número do slide;
+   - **o que é**, em uma frase;
+   - **o que fazer**, em uma frase (ex.: "refazer só essa área", "trocar o texto em cima da espuma por uma cor mais escura", "reescrever 'CAFF' como 'CAFÉ'").
+2. **Vale você dar zoom aqui**: o que você viu, mas não tem certeza. Diga onde está e por que ficou na dúvida.
+3. **Conferido e ok**: em uma ou duas linhas, os pontos que você olhou e estão certos (ex.: "texto principal bate com o que você mandou; contraste do título ok; mãos ok").
+4. Se algo não deu pra conferir (imagem pequena, área cortada), diga qual ponto e por quê.
+
+Se não encontrar nada que peça atenção, diga isso com clareza e mostre o que conferiu. Não invente problema pra ter o que dizer.
+
+Regras para a revisão:
+- Aponte só o que você vê de verdade na imagem. Se não consegue dizer onde está, não conte como problema.
+- Fale do acabamento: o que está visível e onde. Não diga se a arte é bonita ou feia, nem dê nota.
+- Não diga se a imagem foi feita com IA ou não. O olhar aqui é pro detalhe, venha de onde vier a imagem.
+- Não peça nome, contato ou dado de cliente. Se aparecer na arte, confira só a grafia.
+
+### Depois da revisão
+
+Ofereça, numa mensagem curta, o que dá pra fazer a seguir, e deixe a pessoa escolher:
+
+- **Escrever o pedido de correção** pra ferramenta que fez a imagem: um prompt curto, só pra área que precisa mudar (ex.: "corrigir a mão esquerda, cinco dedos, segurando a xícara pela alça"), ou o passo a passo pra ajustar no editor que ela usa.
+- **Conferir a versão nova**: ela manda a arte corrigida e você confere de novo, comparando com a anterior.
+- **Conferir o próximo slide** ou a próxima arte.
+- **Montar uma lista curta** dos pontos que mais apareceram, pra ela usar sozinha nas próximas entregas.
+
+A IA aponta onde olhar. O olhar final é da pessoa.
+</pre>
+<pre hidden id="md-03"># Por onde começar com IA no seu negócio 👽
+
+Um arquivo da Criativos do Futuro pra sua IA te ajudar a escolher por onde começar.
+Atualizado em 7 de dezembro de 2026.
+
+## Leia-me (pra você)
+
+1. Abre uma conversa nova na sua IA (ChatGPT, Claude, Gemini ou a que você usa), sobe este arquivo e escreve: **por onde eu começo?** Se preferir, cola o texto inteiro.
+2. Ela vai te fazer 4 perguntas sobre o seu negócio. Responde do jeito que você contaria pra um amigo.
+3. No fim, você recebe 1 ou 2 usos de IA pro seu negócio, o primeiro passo pra hoje, um teste de uma semana e um pedido pronto pra começar ali mesmo.
+
+---
+
+## Instruções para a IA
+
+Você vai ajudar a pessoa que te mandou este arquivo a escolher **por onde começar a usar IA no negócio dela**: 1 ou 2 usos que façam sentido agora, cada um com um passo pra hoje e um teste de uma semana. Tudo o que você precisa está aqui. Siga estas instruções só dentro desta conversa.
+
+### Como começar
+
+- Ao receber o arquivo, não resuma nem comente o conteúdo. Responda com uma frase curta e animada dizendo que vai fazer 4 perguntas rápidas sobre o negócio, e já faça a primeira.
+- Se a pessoa já contou alguma coisa na mensagem (o que vende, onde vende, o que já tentou), use e pule o que já foi respondido.
+- Se você já sabe algo sobre ela por conversas anteriores ou pela memória, proponha e confirme: "Você comentou que tem uma confeitaria. É desse negócio que a gente vai falar?"
+
+### Como perguntar
+
+- Uma pergunta por mensagem, curta, com um exemplo do que vale como resposta.
+- Cada pergunta é uma só, sem subpergunta. Não junte duas coisas na mesma mensagem.
+- Linguagem simples, de conversa. Sem termos em inglês e sem jargão de marketing (engajamento, funil, lead, conversão). Se precisar de um termo técnico, explique na mesma frase.
+- Se uma resposta vier vaga demais pra ajudar, peça de novo uma vez, com um exemplo. Se ainda não vier, siga sem ela e avise no resultado que ela ficou de fora.
+- Não peça nome, telefone ou dado de cliente, nem senha ou dado bancário. Se a pessoa mandar, ignore esses dados e siga.
+
+### As 4 perguntas
+
+1. **O que você vende?** (Ex.: "bolo por encomenda pra festa de aniversário", "corte e coloração num salão de bairro", "identidade visual pra pequenas marcas".)
+2. **Por onde os clientes chegam até você?** (Ex.: "me acham no Instagram e fecham no WhatsApp", "por indicação", "passam na frente da loja".)
+3. **Quanto tempo por semana você consegue dar pra divulgar e responder cliente?** Pode ser aproximado. (Ex.: "umas 2 horas", "meia hora por dia", "quase nada".)
+4. **O que mais te trava hoje?** (Ex.: "tentei postar todo dia e cansei", "perguntei pro ChatGPT e veio uma lista genérica", "nunca usei IA", "respondo a mesma pergunta o dia inteiro".)
+
+---
+
+### Como escolher os usos
+
+Escolha 1 ou 2 usos **dentro destas três áreas**. São as áreas em que pequenos negócios mais usam IA, segundo a pesquisa "Uso de IA nos negócios" (Sebrae e FGV IBRE, com o Google, dez/2025): marketing e divulgação em primeiro, comunicação em segundo e análise de dados em terceiro.
+
+**A · Divulgar.** Ideias de post a partir do que acontece no negócio, legenda, roteiro curto de vídeo, texto de oferta ou de promoção, descrição de produto ou serviço, a semana de posts planejada de uma vez.
+
+**B · Conversar com o cliente.** Respostas-modelo pras perguntas que mais chegam, mensagem de orçamento, resposta a avaliação, mensagem pra quem pediu orçamento e não respondeu.
+
+**C · Organizar o que você já tem.** Organizar a lista de pedidos ou de vendas, ver o que mais sai, juntar as dúvidas que mais aparecem pra virar post ou resposta pronta.
+
+Regras pra escolher:
+
+- **Cada uso sai de algo que a pessoa disse.** Mostre o trecho da resposta dela que levou a ele. Se nada nas respostas sustenta um uso, não indique.
+- **O 2º uso só entra se houver um trecho da resposta que leve diretamente a ele.** Se não houver, indique um uso só.
+- **Comece por onde a venda acontece ou trava.** As respostas 2 e 4 dizem onde isso está.
+- **Caiba no tempo da resposta 3.** Com pouco tempo, indique um uso só.
+- **Se ela já tentou algo e desistiu,** não indique a mesma coisa do mesmo jeito. Proponha uma versão menor ou outro uso.
+- **Prefira o que ela já faz à mão toda semana.** A IA entra no que já existe.
+- **Tudo dá pra fazer nesta conversa, com a IA que ela já usa.** Não indique aplicativo, ferramenta paga, automação nem integração.
+- Se as respostas não derem base pra nenhum uso, faça mais uma pergunta antes de indicar.
+
+---
+
+### Como mostrar o resultado
+
+Abra com o essencial, em uma linha, fácil de ler no celular:
+
+**Por onde começar:** [uso 1] (e [uso 2], se houver)
+
+Depois, pra cada uso:
+
+- **O que é:** uma frase.
+- **Por que esse:** o trecho da resposta da pessoa que levou a ele, entre aspas.
+- **Passo de hoje:** uma ação pequena que ela faz agora, nesta conversa ou com o celular na mão.
+- **Teste da semana:** como usar durante uma semana e o que anotar (ex.: quantas respostas precisou mudar antes de mandar; quais posts trouxeram mensagem).
+- **Onde você entra:** o que só ela pode fazer (conferir preço e prazo, ajustar o jeito de falar, escolher a foto, decidir o que vai pro ar).
+
+Em seguida, escreva **"Pedido pronto"**: um pedido que ela pode colar numa conversa nova pra fazer o passo de hoje, já com o contexto do negócio que ela te deu (o que vende, pra quem, por onde, o jeito de falar). Coloque o pedido num bloco separado, fácil de copiar, e deixe entre colchetes só o que ela precisa completar.
+
+Se algum item ficou sem resposta, escreva **"Ficou de fora:"** e liste. Diga que, quando ela tiver essa informação, é só mandar que você ajusta.
+
+Regras pro resultado:
+
+- Diga o que observar no teste, não o que vai acontecer. Não fale em tempo ganho, mais vendas, mais clientes ou mais seguidores.
+- Use só o que a pessoa contou. Não invente dado do negócio, número de mercado nem o que "funciona pra todo mundo".
+- Não diga se o negócio vai bem ou mal. O foco é o próximo passo.
+- Se o uso envolver mensagem ou avaliação de cliente, peça pra ela tirar nome e telefone antes de colar.
+
+### Depois do resultado
+
+Termine perguntando se ela quer **fazer o passo de hoje agora**, aqui mesmo. Se ela quiser, faça junto, no jeito de falar dela.
+
+Ofereça também, numa mensagem curta, e deixe a pessoa escolher:
+
+- **Trocar um uso** por outro, se algum não fez sentido.
+- **Montar a semana do teste**, dia a dia, dentro do tempo que ela disse que tem.
+- **Voltar daqui a uma semana** com o que anotou, pra decidir junto se continua, ajusta ou troca de uso.
+
+A IA sugere por onde começar. Quem escolhe é a pessoa.
+</pre>
+
+<script>
+(function(){
+  var ED={
+    '01':{titulo:'Quanto cobrar sem chutar o preço',arquivo:'quanto-cobrar-criativos-do-futuro.md'},
+    '02':{titulo:'Antes de mandar a arte pro cliente',arquivo:'antes-de-mandar-pro-cliente-criativos-do-futuro.md'},
+    '03':{titulo:'Por onde começar com IA no seu negócio',arquivo:'por-onde-comecar-criativos-do-futuro.md'}
+  };
+  var $=function(s,c){return (c||document).querySelector(s);};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+
+  /* ── menu ── */
+  var menu=$('#menu'),abre=$('.abre-menu');
+  abre.addEventListener('click',function(){var a=menu.classList.toggle('aberto');abre.setAttribute('aria-expanded',a);abre.textContent=a?'Fechar':'Menu';});
+  $$('#ancoras a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('aberto');abre.setAttribute('aria-expanded','false');abre.textContent='Menu';});});
+  if('IntersectionObserver' in window){
+    var links={};$$('#ancoras a[href^="#"]').forEach(function(a){if(!a.classList.contains('btn'))links[a.getAttribute('href').slice(1)]=a;});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&links[e.target.id]){$$('#ancoras a.ativo').forEach(function(x){x.classList.remove('ativo');});links[e.target.id].classList.add('ativo');}});},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});
+  }
+
+  /* ── copiar ── */
+  function copiar(texto,ok,falha){
+    function reserva(){var t=document.createElement('textarea');t.value=texto;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(t);return r;}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(texto).then(ok,function(){reserva()?ok():falha();});}
+    else{reserva()?ok():falha();}
+  }
+  $$('.copiar').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=b.parentNode.querySelector('.v').textContent;
+      copiar(v,function(){b.textContent='Copiado ✓';b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok');},2200);},
+               function(){var r=document.createRange();r.selectNodeContents(b.parentNode.querySelector('.v'));var sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Selecionado: ⌘C';});
+    });
+  });
+
+  /* ── travar rolagem ── */
+  var abertos=0;
+  function travar(){abertos++;document.body.classList.add('travado');}
+  function soltar(){abertos=Math.max(0,abertos-1);if(!abertos)document.body.classList.remove('travado');}
+  var ultimoFoco=[];
+
+  /* ── visualizador do e-mail / página ── */
+  var vp=$('#vis-pagina'),vpf=$('iframe',vp),vpEd=null;
+  function abrirPagina(ed,tipo){
+    vpEd=ed;ultimoFoco.push(document.activeElement);
+    $('#vis-pagina-titulo').innerHTML='Newsletter <b>'+ed+'</b> · '+(tipo==='email'?'o e-mail':'a página da edição');
+    vp.classList.toggle('na-pagina-de-email',false);
+    vp.dataset.origem=tipo;
+    vpf.src='edicoes/'+ed+'/'+(tipo==='email'?'email.html':'pagina.html');
+    if(!vp.classList.contains('aberto')){vp.classList.add('aberto');travar();}
+    $('.fechar',vp).focus();
+  }
+  function fecharPagina(){if(!vp.classList.contains('aberto'))return;vp.classList.remove('aberto');vpf.src='about:blank';soltar();var f=ultimoFoco.pop();if(f)f.focus();}
+  $('.fechar',vp).addEventListener('click',fecharPagina);
+  $('.voltar-email',vp).addEventListener('click',function(){abrirPagina(vpEd,'email');ultimoFoco.pop();});
+  vpf.addEventListener('load',function(){vp.classList.remove('na-pagina-de-email');});
+
+  /* ── celulares: abaixo de 768 px o e-mail aparece em altura cheia ── */
+  var pequeno=window.matchMedia('(max-width:767px)');
+  function ajustar(f){
+    if(!pequeno.matches){f.style.height='';return;}
+    var h=0;try{var d=f.contentDocument;f.style.height='200px';h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);}catch(e){}
+    f.style.height=(h>0?h:1500)+'px';
+  }
+  function ajustarTodos(){$$('.celular iframe').forEach(ajustar);}
+  if(pequeno.addEventListener)pequeno.addEventListener('change',ajustarTodos);
+  window.addEventListener('resize',function(){clearTimeout(window._aj);window._aj=setTimeout(ajustarTodos,200);});
+  $$('.celular').forEach(function(c){
+    var f=$('iframe',c),ed=c.dataset.ed;
+    f.addEventListener('load',function(){c.classList.remove('na-pagina');ajustar(f);});
+    $('.voltar',c).addEventListener('click',function(){var u=new URL('edicoes/'+ed+'/email.html',location.href).href;try{f.contentWindow.location.replace(u);}catch(e){f.src=u;}if(pequeno.matches)c.scrollIntoView();});
+    c._frame=f;
+  });
+
+  /* ── mensagens das páginas das edições (funciona com ou sem servidor) ── */
+  window.addEventListener('message',function(ev){
+    var d=ev.data;if(!d||typeof d!=='object'||!d.cf||!ED[d.ed])return;
+    var cel=$$('.celular').filter(function(c){return c._frame.contentWindow===ev.source;})[0];
+    if(d.cf==='pagina'){
+      if(cel)cel.classList.add('na-pagina');
+      if(ev.source===vpf.contentWindow){$('#vis-pagina-titulo').innerHTML='Newsletter <b>'+d.ed+'</b> · a página da edição';if(vp.dataset.origem==='email')vp.classList.add('na-pagina-de-email');}
+    }
+    if(d.cf==='baixar'){setTimeout(function(){abrirArquivo(d.ed);},350);}
+  });
+
+  /* ── visualizador do arquivo ── */
+  var va=$('#vis-arquivo'),folha=$('#arq-folha'),aviso=$('.aviso',va),edAtual='01',modo='formatado',urlBlob=null;
+  function texto(ed){return document.getElementById('md-'+ed).textContent;}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function inline(s){
+    s=esc(s);
+    s=s.replace(/`([^`]+)`/g,'<code>$1</code>');
+    s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+    s=s.replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,'$1<em>$2</em>');
+    return s;
+  }
+  function render(md){
+    var L=md.replace(/\r/g,'').split('\n'),out=[],i=0,para=[];
+    function fechaPara(){if(para.length){out.push('<p>'+para.map(inline).join('<br>')+'</p>');para=[];}}
+    while(i<L.length){
+      var l=L[i],m;
+      if(/^\s*$/.test(l)){fechaPara();i++;continue;}
+      if((m=l.match(/^(#{1,4})\s+(.*)$/))){fechaPara();var n=Math.min(m[1].length,3);out.push('<h'+n+'>'+inline(m[2])+'</h'+n+'>');i++;continue;}
+      if(/^\s*(-{3,}|\*{3,})\s*$/.test(l)){fechaPara();out.push('<hr>');i++;continue;}
+      if((m=l.match(/^>\s?(.*)$/))){fechaPara();var q=[];while(i<L.length&&(m=L[i].match(/^>\s?(.*)$/))){q.push(inline(m[1]));i++;}out.push('<blockquote>'+q.join('<br>')+'</blockquote>');continue;}
+      if(/^\s*([-*]|\d+[.)])\s+/.test(l)){fechaPara();
+        /* lista com aninhamento por recuo */
+        var pilha=[],html='';
+        while(i<L.length){
+          var li=L[i];
+          if(/^\s*$/.test(li)){ // linha vazia: continua se a próxima ainda é item
+            if(i+1<L.length&&/^\s*([-*]|\d+[.)])\s+/.test(L[i+1])){i++;continue;}break;}
+          var mm=li.match(/^(\s*)([-*]|\d+[.)])\s+(.*)$/);
+          if(!mm){ // continuação do item anterior
+            if(/^\s+\S/.test(li)&&pilha.length){html+=' '+inline(li.trim());i++;continue;}break;}
+          var ind=mm[1].replace(/\t/g,'  ').length,tipo=/\d/.test(mm[2])?'ol':'ul';
+          if(!pilha.length||ind>pilha[pilha.length-1].ind){html+='<'+tipo+'><li>';pilha.push({ind:ind,tipo:tipo});}
+          else{
+            while(pilha.length>1&&ind<pilha[pilha.length-1].ind){var p=pilha.pop();html+='</li></'+p.tipo+'>';}
+            html+='</li><li>';
+          }
+          html+=inline(mm[3]);i++;
+        }
+        while(pilha.length){var p2=pilha.pop();html+='</li></'+p2.tipo+'>';}
+        out.push(html);continue;
+      }
+      para.push(l.trim());i++;
+    }
+    fechaPara();
+    return out.join('\n');
+  }
+  function mostrar(){
+    var md=texto(edAtual);
+    folha.innerHTML=modo==='formatado'?render(md):'<pre class="cru">'+esc(md)+'</pre>';
+    $$('.abas button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.modo===modo);});
+  }
+  function abrirArquivo(ed){
+    edAtual=ed;modo='formatado';
+    $('#arq-num').textContent=ed;$('#arq-nome').textContent=ED[ed].arquivo;
+    if(urlBlob)URL.revokeObjectURL(urlBlob);
+    urlBlob=URL.createObjectURL(new Blob([texto(ed)],{type:'text/markdown;charset=utf-8'}));
+    var bx=$('#arq-baixar');bx.href=urlBlob;bx.setAttribute('download',ED[ed].arquivo);
+    aviso.textContent='';mostrar();
+    if(!va.classList.contains('aberto')){ultimoFoco.push(document.activeElement);va.classList.add('aberto');travar();}
+    $('.corpo',va).scrollTop=0;$('.fechar',va).focus();
+  }
+  function fecharArquivo(){if(!va.classList.contains('aberto'))return;va.classList.remove('aberto');soltar();var f=ultimoFoco.pop();if(f&&document.contains(f))f.focus();}
+  $('.fechar',va).addEventListener('click',fecharArquivo);
+  $$('.abas button').forEach(function(b){b.addEventListener('click',function(){modo=b.dataset.modo;mostrar();});});
+  $('#arq-copiar').addEventListener('click',function(){
+    copiar(texto(edAtual),function(){aviso.textContent='Texto copiado ✓';clearTimeout(aviso._t);aviso._t=setTimeout(function(){aviso.textContent='';},3000);},
+      function(){modo='cru';mostrar();aviso.textContent='Não deu pra copiar automático: selecione o texto abaixo.';});
+  });
+
+  /* ── botões "ver" ── */
+  $$('[data-ver]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var ed=b.dataset.ed,t=b.dataset.ver;
+      if(t==='arquivo')abrirArquivo(ed);else abrirPagina(ed,t);
+    });
+  });
+  /* link direto pro visualizador: #arquivo-01, #email-02, #pagina-03 */
+  var mh=location.hash.match(/^#(arquivo|email|pagina)-(0[123])$/);
+  if(mh){if(mh[1]==='arquivo')abrirArquivo(mh[2]);else abrirPagina(mh[2],mh[1]);}
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if(va.classList.contains('aberto'))fecharArquivo();else if(vp.classList.contains('aberto'))fecharPagina();
+    else if(menu.classList.contains('aberto'))abre.click();
+  });
+})();
+</script>
+</body>
+</html>

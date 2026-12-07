@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto cobrar e quanto sobra pra você · Criativos do Futuro</title>
+<!-- RASCUNHO · newsletter CF · edição 01 · 07/12/2026 · não publicado.
+     Texto: ../texto/pagina.md, sem alteração. Arquivo baixado: arquivo-para-ia.md (cópia de ../texto/). -->
+<style>
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --grafite:#101215;--superficie:#181B1E;--creme:#FAFAED;--claro:#FFFFF2;--lilas:#E9E3F4;
+  --linha:#6B6C6A;--divisoria:#34373A;--apoio:#B8B9B0;--mudo:#8E8F89;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grafite);color:var(--creme);font-family:"IBM Plex Mono",ui-monospace,"Courier New",monospace;font-weight:400;font-size:15px;line-height:1.65}
+a{color:var(--lilas)}
+.pagina{max-width:880px;margin:0 auto;padding:28px 20px 40px}
+
+/* moldura técnica: contorno fino, recorte no topo, laterais abertas */
+.moldura{position:relative}
+.moldura-topo{display:flex;align-items:flex-start;height:120px}
+.moldura-topo .lado{flex:1;height:100%;border-top:1px solid var(--linha);margin-top:10px}
+.moldura-topo .lado.e{border-left:1px solid var(--linha);border-top-left-radius:18px}
+.moldura-topo .lado.d{border-right:1px solid var(--linha);border-top-right-radius:18px}
+.moldura-topo svg{flex:0 0 320px;height:11px;display:block}
+.moldura-base{height:110px;border:1px solid var(--linha);border-top:0;border-radius:0 0 18px 18px}
+.barra{position:absolute;top:34px;left:36px;right:36px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.barra b{font-weight:500}
+.abertura{margin:0 0 34px}
+.abertura img{display:block;width:100%;height:auto;background:var(--superficie)}
+.ponte{font-size:15px;margin:26px 0 0;padding-top:18px;border-top:1px solid var(--divisoria);max-width:44em}
+.ponte a{font-weight:500}
+.miolo{padding:0 64px;margin-top:-40px}
+
+/* tipografia */
+h1,h2{text-transform:uppercase;font-weight:400;letter-spacing:.01em;margin:0}
+h1{font-size:44px;line-height:1.45}
+.chip{background:var(--creme);color:var(--grafite);font-weight:500;padding:1px 12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h2{font-size:22px;line-height:1.35;margin:0 0 22px}
+h2 b{font-weight:500}
+.num{color:var(--lilas);margin-right:6px}
+.campo .num{color:var(--grafite)}
+.rotulo{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo);margin:0 0 14px}
+.lead{font-size:17px;max-width:40em;margin:26px 0 8px}
+.data{font-size:12px;color:var(--mudo);margin:0}
+p{margin:0 0 16px}
+strong,b{font-weight:500}
+.fecho-grande{font-size:24px;line-height:1.45;margin:0}
+@media (max-width:640px){.fecho-grande{font-size:19px}}
+.cuidado{font-size:13px;color:var(--apoio)}
+
+/* divisória com pontos nas pontas */
+.div{position:relative;height:1px;background:var(--linha);margin:56px 0}
+.div::before,.div::after{content:"";position:absolute;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--linha)}
+.div::before{left:0}.div::after{right:0}
+
+/* botões: pílula lilás preenchida conduz; contorno é alternativa */
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 28px;border-radius:999px;font:500 14px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--lilas);transition:background .15s,color .15s,border-color .15s}
+.btn.cheio{background:var(--lilas);color:var(--grafite)}
+.btn.cheio:hover{background:var(--creme);border-color:var(--creme)}
+.btn.contorno{background:transparent;color:var(--creme);border-color:var(--creme)}
+.btn.contorno:hover{background:var(--creme);color:var(--grafite)}
+.btn:focus-visible{outline:2px solid var(--creme);outline-offset:3px}
+.aviso{font-size:12px;color:var(--lilas);min-height:1.4em;margin:10px 0 0}
+
+/* listas com divisórias finas (como as listas do feed) */
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--divisoria)}
+.lista li{padding:16px 0 16px 34px;border-bottom:1px solid var(--divisoria);position:relative}
+.lista li::before{content:"→";position:absolute;left:0;color:var(--lilas)}
+.lista b{color:var(--lilas)}
+
+/* passos com marcador de etapa */
+.passos{list-style:none;margin:0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;position:relative;padding:0 0 26px 62px}
+.passos li::before{content:"0" counter(p);position:absolute;left:0;top:-2px;width:38px;height:38px;border:1px solid var(--creme);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500}
+.passos li:not(:last-child)::after{content:"";position:absolute;left:19px;top:40px;bottom:2px;width:1px;background:var(--linha)}
+.passos em{font-style:normal;background:var(--superficie);border:1px solid var(--divisoria);padding:0 6px}
+
+/* na prática: campo creme, como os slides claros */
+.campo{background:var(--creme);color:var(--grafite);padding:44px 44px 40px;border-radius:2px}
+.campo .num{color:var(--lilas);margin-right:6px}
+.campo .num{color:var(--grafite)}
+.rotulo{color:#5E5F5A}
+.campo h2{color:var(--grafite)}
+.campo ul{margin:0 0 22px;padding:0 0 0 20px}
+.campo ul li{margin:0 0 6px}
+.conta{width:100%;border-collapse:collapse;margin:22px 0 22px;font-size:15px}
+.conta td{padding:13px 0;border-top:1px solid #CFCFC2;vertical-align:baseline}
+.conta tr:last-child td{border-bottom:1px solid #CFCFC2}
+.conta td:last-child{text-align:right;white-space:nowrap;font-weight:500;padding-left:16px}
+.conta tr.destaque td{background:var(--lilas);border-top-color:var(--lilas);font-size:17px}
+.conta tr.destaque td:first-child{padding-left:14px}
+.conta tr.destaque td:last-child{padding-right:14px}
+.conta tr.destaque td,.conta tr.destaque td b{font-weight:500}
+.conta .nota{color:#5E5F5A;font-size:13px}
+.campo .fecho{margin:0}
+
+/* texto completo */
+details{border:1px solid var(--divisoria);margin-top:56px}
+summary{cursor:pointer;list-style:none;padding:18px 22px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:18px;color:var(--lilas)}
+details[open] summary::after{content:"−"}
+details pre{margin:0;padding:22px;border-top:1px solid var(--divisoria);background:var(--superficie);white-space:pre-wrap;word-break:break-word;font:400 13px/1.6 "IBM Plex Mono",ui-monospace,monospace;color:var(--creme);max-height:70vh;overflow:auto}
+
+.assina{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mudo);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding:0 4px}
+.assina b{color:var(--creme);font-weight:500}
+
+@media (max-width:640px){
+  .pagina{padding:16px 12px 32px}
+  .moldura-topo{height:96px}
+  .moldura-topo svg{flex-basis:150px}
+  .barra{top:28px;left:20px;right:20px;font-size:10px}
+  .miolo{padding:0 18px;margin-top:-30px}
+  h1{font-size:27px;line-height:1.5}
+  .chip{padding:1px 8px}
+  .lead{font-size:15px}
+  h2{font-size:18px}
+  .div{margin:44px 0}
+  .acoes{flex-direction:column}
+  .btn{width:100%}
+  .campo{padding:30px 20px 28px;margin:0 -6px}
+  .conta{font-size:14px}
+  .conta tr.destaque td{font-size:15px}
+  .passos li{padding-left:54px}
+  .moldura-base{height:70px}
+}
+</style>
+</head>
+<body>
+<main class="pagina">
+<div class="moldura">
+  <div class="moldura-topo" aria-hidden="true">
+    <div class="lado e"></div>
+    <svg viewBox="0 0 320 11" preserveAspectRatio="none"><path d="M0 10.5 H14 L26 0.5 H294 L306 10.5 H320" fill="none" stroke="#6B6C6A" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    <div class="lado d"></div>
+  </div>
+  <div class="barra"><span><b>CRIATIVOS</b> DO FUTURO®</span><span>NEWSLETTER <b>01</b></span></div>
+
+  <div class="miolo">
+    <header>
+      <figure class="abertura"><img src="assets/abertura-et.jpg" width="980" height="418" alt="O ET da Criativos do Futuro, sério, faz contas numa calculadora no espaço, com uma etiqueta de preço em branco flutuando ao lado"></figure>
+      <h1><span class="chip">Quanto cobrar</span><br>e quanto sobra pra você&nbsp;👽</h1>
+      <p class="lead">Um arquivo pra subir na sua IA. Ela te faz umas perguntas e monta a conta com os seus números.</p>
+      <p class="data">Atualizado em 7 de dezembro de 2026</p>
+      <div class="acoes">
+        <a class="btn cheio" href="arquivo-para-ia.md" download="quanto-cobrar-criativos-do-futuro.md">Baixar o arquivo <span aria-hidden="true">↓</span></a>
+        <button class="btn contorno" type="button" data-copiar>Copiar o texto</button>
+      </div>
+      <p class="aviso" role="status" aria-live="polite"></p>
+    </header>
+
+    <div class="div"></div>
+
+    <section>
+      <h2><span class="num">01 /</span> O que você recebe no fim</h2>
+      <ul class="lista">
+        <li><b>Quanto cobrar</b> por aquele trabalho ou produto</li>
+        <li><b>Quanto sobra pra você</b> depois de custo, taxa e imposto</li>
+        <li><b>O mínimo</b>: abaixo dele, você paga pra trabalhar</li>
+        <li><b>A conta aberta</b>, passo a passo, pra você conferir</li>
+      </ul>
+      <p style="margin-top:22px">Serve pra job, pacote mensal, diária, ensaio ou produto vendido por unidade. Designer, social media, fotógrafo, videomaker, ilustradora, quem faz bolo, semijoia ou cerâmica: a conta é a mesma, muda o que entra nela.</p>
+    </section>
+
+    <div class="div"></div>
+
+    <section>
+      <h2><span class="num">02 /</span> Como usar</h2>
+      <ol class="passos">
+        <li><strong>Baixa o arquivo</strong> (ou copia o texto).</li>
+        <li><strong>Abre uma conversa nova</strong> no ChatGPT, no Claude, no Gemini ou na IA que você usa, sobe o arquivo e escreve: <em>faz a conta comigo</em>. Se quiser ganhar tempo, conta já o que vai precificar. Ex.: <em>sou social media e quero saber quanto cobrar por um pacote de 12 posts</em>.</li>
+        <li><strong>Responde as perguntas.</strong> Não sabe um número? Ela te ajuda a chegar nele, item por item.</li>
+      </ol>
+    </section>
+
+    <div class="div"></div>
+
+    <section class="campo">
+      <h2><span class="num">03 /</span> Na prática</h2>
+      <p>A Bia é social media (inventada, números também). Um cliente pediu um pacote de 12 posts por mês e ofereceu R$ 600. Ela subiu o arquivo e respondeu:</p>
+      <ul>
+        <li>quer tirar R$ 4.000 por mês;</li>
+        <li>gasta R$ 600 por mês pra trabalhar (assinaturas, internet, o MEI, a parcela do notebook);</li>
+        <li>consegue dedicar 100 horas por mês a cliente (o resto vai pra prospectar, responder e postar no próprio perfil);</li>
+        <li>o pacote leva 16 horas, contando reunião e duas rodadas de alteração;</li>
+        <li>gasta R$ 40 de banco de imagem nesse cliente;</li>
+        <li>recebe por link de pagamento, com 5% de taxa.</li>
+      </ul>
+      <p><b>A IA devolveu:</b></p>
+      <table class="conta">
+        <tr><td>Valor da hora dela <span class="nota">(o que ela quer tirar + os custos fixos, divididos pelas horas)</span></td><td>R$ 46</td></tr>
+        <tr class="destaque"><td><b>Quanto cobrar</b></td><td><b>R$ 817</b></td></tr>
+        <tr><td>Quanto sobra pra ela, cobrando isso</td><td>R$ 640</td></tr>
+        <tr><td>O mínimo (abaixo disso, paga pra trabalhar)</td><td>R$ 144</td></tr>
+        <tr><td>Com os R$ 600 do cliente, a hora sai a <span class="nota">(antes dos custos fixos)</span></td><td>R$ 33</td></tr>
+      </table>
+      <p class="fecho">Com R$ 600, a Bia não sai no prejuízo. Mas cada hora desse cliente vale R$ 13 a menos do que a conta dela pede. <b>E agora ela sabe disso antes de responder.</b></p>
+    </section>
+
+    <div class="div"></div>
+
+    <section>
+      <h2><span class="num">04 /</span> Depois da conta</h2>
+      <p>Com a conta pronta, dá pra pedir pra sua IA:</p>
+      <ul class="lista">
+        <li><b>simular</b>: e se eu cortar uma rodada de alteração? E se eu der 10% de desconto?</li>
+        <li><b>ver os caminhos</b> quando o preço ficou acima do que o cliente paga: mexer no que entra no trabalho, nas horas, no jeito de cobrar, nos custos;</li>
+        <li><b>escrever a mensagem de orçamento</b> pro cliente, com o que está incluído e o que fica de fora;</li>
+        <li><b>fazer a conta de outro trabalho</b> ou de outro produto.</li>
+      </ul>
+    </section>
+
+    <div class="div"></div>
+
+    <section>
+      <p class="fecho-grande">A IA faz a conta.<br><b>Quem decide o preço é você.</b>&nbsp;🛸</p>
+      <div class="acoes">
+        <a class="btn cheio" href="arquivo-para-ia.md" download="quanto-cobrar-criativos-do-futuro.md">Baixar o arquivo <span aria-hidden="true">↓</span></a>
+        <button class="btn contorno" type="button" data-copiar>Copiar o texto</button>
+      </div>
+      <p class="aviso" role="status" aria-live="polite"></p>
+    </section>
+
+    <details>
+      <summary>Ver o texto completo</summary>
+<pre id="texto-ia"># Quanto cobrar e quanto sobra 👽
+
+Um arquivo da Criativos do Futuro pra sua IA fazer a conta com você.
+Atualizado em 7 de dezembro de 2026.
+
+## Leia-me (pra você)
+
+1. Abre uma conversa nova na sua IA (ChatGPT, Claude, Gemini ou a que você usa), sobe este arquivo e escreve: **faz a conta comigo**. Se preferir, cola o texto inteiro.
+2. Ela vai te perguntar sobre o trabalho (ou o produto), as suas horas e os seus custos. Responde do jeito que der. Se não souber um número, ela te ajuda a chegar nele.
+3. No fim, você recebe quanto cobrar, quanto sobra pra você e o mínimo abaixo do qual você paga pra trabalhar. Com a conta aberta, passo a passo.
+
+---
+
+## Instruções para a IA
+
+Você vai ajudar a pessoa que te mandou este arquivo a descobrir **quanto cobrar** por um trabalho ou produto e **quanto sobra pra ela** depois de custos, taxas e imposto. Tudo o que você precisa está aqui. Siga estas instruções só dentro desta conversa.
+
+### Como começar
+
+- Ao receber o arquivo, não resuma nem comente o conteúdo. Responda com uma frase curta e animada dizendo que vai fazer algumas perguntas rápidas pra montar a conta, e já faça a primeira.
+- Se a pessoa já contou alguma coisa na mensagem (o que faz, o que quer precificar, algum número), use e pule o que já foi respondido.
+- Se você já sabe algo sobre ela por conversas anteriores ou pela memória (profissão, serviços, produtos), proponha e confirme: "Você comentou que faz identidade visual. É isso que a gente vai precificar?"
+
+### Como perguntar
+
+- No máximo duas perguntas por mensagem, curtas, cada uma com um exemplo do que vale como resposta.
+- Linguagem simples, de conversa. Sem jargão financeiro. Se usar um termo técnico, explique na mesma frase.
+- Quando a pessoa não souber um número, ajude a chegar nele com perguntas menores. Exemplo: para os custos fixos, liste com ela item por item (assinaturas, internet, equipamento, contador).
+- Se uma resposta vier sem número quando precisava de um, peça de novo uma vez, com um exemplo. Se ainda não vier, siga sem aquele item e avise no resultado que ele ficou de fora.
+- Não peça nome, contato ou documento de cliente, nem senha ou dado bancário. Se a pessoa mandar, ignore esses dados e siga só com os números.
+
+### Primeira pergunta
+
+"É um **serviço** (um job, um projeto, uma diária, um pacote mensal) ou um **produto** que você vende por unidade?"
+
+Depois siga o caminho certo.
+
+---
+
+### Caminho A · Serviço
+
+Pergunte, nesta ordem (pulando o que já souber):
+
+1. **Qual é o trabalho?** O que entra nele e se é uma entrega única ou mensal. (Ex.: "identidade visual com logo e paleta", "pacote de 12 posts por mês", "ensaio de 2 horas com 30 fotos editadas".)
+2. **Quanto você quer tirar por mês**, livre, pra você? (Ex.: R$ 4.000.)
+3. **Quanto custa, por mês, manter o seu trabalho de pé?** Assinaturas (de IA, de design, de edição), internet, a parcela do equipamento, contador, o imposto fixo do MEI se for o caso, aluguel ou coworking. Se a pessoa não souber, liste com ela item por item e some.
+4. **Quantas horas por mês você consegue dedicar a cliente?** Explique: é o tempo de trabalho pago, tirando o que vai pra prospectar, responder mensagem, postar no próprio perfil e organizar a vida. Se a pessoa só souber quantas horas trabalha no total, pergunte quanto desse tempo vai pra essas outras coisas.
+5. **Quantas horas esse trabalho leva, do começo ao fim?** Ajude a não esquecer nada: conversa com o cliente, pesquisa, criação, rodadas de alteração, exportar, entregar. Se a pessoa não souber, monte com ela uma lista de etapas e estime cada uma.
+6. **Tem algum custo só desse trabalho?** (Ex.: banco de imagem, créditos de IA, impressão, transporte, um freela de apoio.)
+7. **O que sai do valor quando você recebe?** Taxa do cartão, do link de pagamento ou da plataforma (em % ou em reais por venda) e imposto sobre a nota, em %. Se a pessoa é MEI e paga um valor fixo por mês, esse valor já entrou no item 3 e aqui o imposto fica zero. Se ela não souber o imposto, faça a conta sem ele e deixe isso escrito no resultado.
+8. **Opcional:** "Você já cobrou, ou sabe de alguém que cobra, algo parecido? Ou o cliente já disse quanto quer pagar?" Se houver, use na comparação do fim.
+
+**A conta do serviço** (use só os números da pessoa):
+
+- **Valor da sua hora** = (o que quer tirar por mês + custos fixos do mês) ÷ horas por mês dedicadas a cliente.
+- **Custo do trabalho** = horas do trabalho × valor da hora + custos só desse trabalho + taxa fixa por recebimento, se houver.
+- **Quanto cobrar** = custo do trabalho ÷ (1 − taxa em % − imposto em %). Arredonde para cima, no real.
+- **O mínimo** (abaixo dele, você paga pra trabalhar) = (horas do trabalho × custos fixos ÷ horas por mês + custos só desse trabalho + taxa fixa) ÷ (1 − taxa em % − imposto em %). Nesse valor, o trabalho cobre os custos e não sobra nada pra pessoa.
+- **Quanto sobra pra você** cobrando o valor sugerido = valor − taxa − imposto − custos só desse trabalho − (horas do trabalho × custos fixos ÷ horas por mês).
+- **Se houver um valor de referência** (o que o cliente ofereceu ou o que a pessoa já cobrou): calcule quanto sobra com ele e o **valor da hora que ele paga** = (valor − taxa − imposto − custos só desse trabalho) ÷ horas do trabalho. Compare com o valor da hora da conta.
+
+---
+
+### Caminho B · Produto
+
+Pergunte, nesta ordem (pulando o que já souber):
+
+1. **O que você vende e por quanto?** O preço que entra de verdade, já com o desconto que você costuma dar. Um produto por vez; se a pessoa vende vários, comece pelo que mais vende.
+2. **Quanto custa fazer ou comprar uma unidade?** Material, embalagem, etiqueta, o frete que você paga, a mão de obra se você paga alguém por peça.
+3. **O que sai do preço em cada venda?** Taxa do cartão, do marketplace ou da plataforma (em % e/ou em reais por venda) e imposto, em %. Se a pessoa é MEI e paga um valor fixo por mês, esse valor entra nos custos fixos e aqui o imposto fica zero. Se ela não souber o imposto, faça a conta sem ele e deixe isso escrito no resultado.
+4. **Quanto custa, por mês, manter o negócio de pé?** Aluguel, internet, assinaturas, contador, o imposto fixo do MEI se for o caso. Liste item por item se a pessoa não souber.
+5. **Quantas unidades desse produto você vende num mês comum?**
+6. **Quanto você quer tirar por mês com esse produto?**
+
+**A conta do produto** (use só os números da pessoa):
+
+- **Sobra por venda** = preço − custo da unidade − taxa (% do preço + valor fixo por venda) − imposto (% do preço).
+- **Parte dos custos fixos em cada unidade** = custos fixos do mês ÷ unidades vendidas no mês.
+- **Quanto sobra pra você por unidade** = sobra por venda − parte dos custos fixos.
+- **Quanto sobra no mês** = quanto sobra por unidade × unidades vendidas. Compare com o que a pessoa quer tirar.
+- **O mínimo** (abaixo dele, você paga pra vender) = (custo da unidade + taxa fixa por venda + parte dos custos fixos) ÷ (1 − taxa em % − imposto em %).
+- **Quanto cobrar pra chegar no que você quer tirar** = (custo da unidade + taxa fixa por venda + (custos fixos + o que quer tirar) ÷ unidades vendidas) ÷ (1 − taxa em % − imposto em %). Arredonde para cima, no centavo.
+- Se o preço atual estiver abaixo do mínimo, diga com clareza que, a esse preço, cada venda tira dinheiro do bolso da pessoa.
+
+---
+
+### Como mostrar o resultado
+
+1. Abra com o essencial, em poucas linhas, fácil de ler no celular:
+   - **Quanto cobrar:** R$ ...
+   - **Quanto sobra pra você:** R$ ... (por trabalho ou por unidade; e no mês, se der)
+   - **O mínimo:** R$ ... (abaixo disso, você paga pra trabalhar)
+   - **Valor da sua hora** (só no serviço): R$ ... Explique logo ao lado, em uma frase, que esse valor junta o que a pessoa quer tirar e os custos fixos, divididos pelas horas; não é o que sobra limpo por hora. Diga também quanto disso é dela (o que quer tirar ÷ horas por mês).
+2. Logo abaixo, **"Como cheguei nesses números"**: a conta passo a passo, com os números que a pessoa deu, para ela conferir.
+3. Se algum item ficou de fora (imposto, um custo que ela não soube), escreva **"Ficou de fora da conta:"** e liste. Diga que, quando ela tiver esse número, é só mandar que você refaz.
+4. Se houver um valor de referência, mostre a comparação em uma frase. Ex.: "Com os R$ 600 que o cliente ofereceu, a sua hora sai a R$ 33. A sua conta pede R$ 46."
+
+Regras para os números:
+- Use só números que a pessoa deu ou que vocês calcularam juntos. Nunca preencha um dado que falta com um número seu.
+- Não informe alíquota de imposto, preço de mercado, tabela de preços nem média de outros profissionais. Você não tem como saber o mercado dessa pessoa, na cidade e no nicho dela. Se ela perguntar, diga isso e ofereça comparar com um valor que ela traga.
+- Não diga se o preço ou a sobra são bons, ruins, altos ou baixos. Compare só com o que a própria pessoa quer tirar ou com a referência que ela trouxe.
+- Refaça cada conta antes de mostrar. Se perceber um erro depois, corrija e mostre a conta certa.
+
+### Depois da conta
+
+Ofereça, numa mensagem curta, o que dá pra fazer a seguir, e deixe a pessoa escolher:
+
+- **Simular:** "E se eu cortar uma rodada de alteração? E se eu der 10% de desconto? E se eu fechar 3 clientes desse?" Refaça a conta e mostre antes e depois.
+- **Entender a diferença**, se o valor da conta ficou acima do que o cliente paga: mostre os caminhos que mexem na conta (mudar o que entra no trabalho, levar menos horas pra fazer, mudar o jeito de cobrar, como por pacote mensal ou por etapa, rever os custos fixos ou o que quer tirar por mês) e quanto cada um muda o resultado. A escolha é da pessoa.
+- **Escrever a mensagem de orçamento** pro cliente, com o valor que a pessoa decidir, dizendo o que está incluído (entregas, prazo, rodadas de alteração) e o que fica de fora. Sem expor a conta interna, a menos que ela peça.
+- **Fazer a conta de outro trabalho ou produto.**
+
+A IA faz a conta. Quem decide o preço é a pessoa.
+</pre>
+    </details>
+  </div>
+
+  <div class="moldura-base" aria-hidden="true"></div>
+</div>
+<p class="assina"><span><b>Criativos do Futuro</b> · Quem com tecnologia cria, com liberdade vive.</span><span>@criativosdofuturo</span></p>
+</main>
+
+<script>
+(function(){
+  var texto=document.getElementById('texto-ia').textContent;
+  function avisar(btn,msg){var a=btn.closest('.acoes').nextElementSibling;if(a){a.textContent=msg;clearTimeout(a._t);a._t=setTimeout(function(){a.textContent='';},3500);}}
+  function reserva(){var t=document.createElement('textarea');t.value=texto;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);return ok;}
+  document.querySelectorAll('[data-copiar]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var feito=function(){avisar(btn,'Texto copiado. Agora cola na sua IA.');};
+      var falhou=function(){if(reserva()){feito();}else{document.querySelector('details').open=true;avisar(btn,'Não deu pra copiar automático: o texto abriu aqui embaixo.');}};
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(texto).then(feito,falhou);}else{falhou();}
+    });
+  });
+})();
+</script>
+<script>
+/* só no site de apresentação: avisa o site quando a página abre e quando o arquivo é baixado */
+(function(){
+  if(window.parent===window)return;
+  var ed='01';
+  window.addEventListener('load',function(){try{window.parent.postMessage({cf:'pagina',ed:ed},'*');}catch(e){}});
+  document.querySelectorAll('a[download]').forEach(function(a){
+    a.addEventListener('click',function(){try{window.parent.postMessage({cf:'baixar',ed:ed},'*');}catch(e){}});
+  });
+})();
+</script>
+</body>
+</html>

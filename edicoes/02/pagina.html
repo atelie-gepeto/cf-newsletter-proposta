@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes de mandar a arte pro cliente · Criativos do Futuro</title>
+<!-- RASCUNHO · newsletter CF · edição 02 · 07/12/2026 · não publicado.
+     Texto: ../texto/pagina.md, sem alteração. Arquivo baixado: arquivo-para-ia.md (cópia de ../texto/). -->
+<style>
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --grafite:#101215;--superficie:#181B1E;--creme:#FAFAED;--claro:#FFFFF2;--lilas:#E9E3F4;
+  --linha:#6B6C6A;--divisoria:#34373A;--apoio:#B8B9B0;--mudo:#8E8F89;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grafite);color:var(--creme);font-family:"IBM Plex Mono",ui-monospace,"Courier New",monospace;font-weight:400;font-size:15px;line-height:1.65}
+a{color:var(--lilas)}
+.pagina{max-width:880px;margin:0 auto;padding:28px 20px 40px}
+
+/* moldura técnica: contorno fino, recorte no topo, laterais abertas */
+.moldura{position:relative}
+.moldura-topo{display:flex;align-items:flex-start;height:120px}
+.moldura-topo .lado{flex:1;height:100%;border-top:1px solid var(--linha);margin-top:10px}
+.moldura-topo .lado.e{border-left:1px solid var(--linha);border-top-left-radius:18px}
+.moldura-topo .lado.d{border-right:1px solid var(--linha);border-top-right-radius:18px}
+.moldura-topo svg{flex:0 0 320px;height:11px;display:block}
+.moldura-base{height:110px;border:1px solid var(--linha);border-top:0;border-radius:0 0 18px 18px}
+.barra{position:absolute;top:34px;left:36px;right:36px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.barra b{font-weight:500}
+.abertura{margin:0 0 34px}
+.abertura img{display:block;width:100%;height:auto;background:var(--superficie)}
+.ponte{font-size:15px;margin:26px 0 0;padding-top:18px;border-top:1px solid var(--divisoria);max-width:44em}
+.ponte a{font-weight:500}
+.miolo{padding:0 64px;margin-top:-40px}
+
+/* tipografia */
+h1,h2{text-transform:uppercase;font-weight:400;letter-spacing:.01em;margin:0}
+h1{font-size:44px;line-height:1.45}
+.chip{background:var(--creme);color:var(--grafite);font-weight:500;padding:1px 12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h2{font-size:22px;line-height:1.35;margin:0 0 22px}
+h2 b{font-weight:500}
+.num{color:var(--lilas);margin-right:6px}
+.campo .num{color:var(--grafite)}
+.rotulo{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo);margin:0 0 14px}
+.lead{font-size:17px;max-width:40em;margin:26px 0 8px}
+.data{font-size:12px;color:var(--mudo);margin:0}
+p{margin:0 0 16px}
+strong,b{font-weight:500}
+.fecho-grande{font-size:24px;line-height:1.45;margin:0}
+@media (max-width:640px){.fecho-grande{font-size:19px}}
+.cuidado{font-size:13px;color:var(--apoio)}
+
+/* divisória com pontos nas pontas */
+.div{position:relative;height:1px;background:var(--linha);margin:56px 0}
+.div::before,.div::after{content:"";position:absolute;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--linha)}
+.div::before{left:0}.div::after{right:0}
+
+/* botões: pílula lilás preenchida conduz; contorno é alternativa */
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 28px;border-radius:999px;font:500 14px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--lilas);transition:background .15s,color .15s,border-color .15s}
+.btn.cheio{background:var(--lilas);color:var(--grafite)}
+.btn.cheio:hover{background:var(--creme);border-color:var(--creme)}
+.btn.contorno{background:transparent;color:var(--creme);border-color:var(--creme)}
+.btn.contorno:hover{background:var(--creme);color:var(--grafite)}
+.btn:focus-visible{outline:2px solid var(--creme);outline-offset:3px}
+.aviso{font-size:12px;color:var(--lilas);min-height:1.4em;margin:10px 0 0}
+
+/* listas com divisórias finas (como as listas do feed) */
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--divisoria)}
+.lista li{padding:16px 0 16px 34px;border-bottom:1px solid var(--divisoria);position:relative}
+.lista li::before{content:"→";position:absolute;left:0;color:var(--lilas)}
+.lista b{color:var(--lilas)}
+
+/* passos com marcador de etapa */
+.passos{list-style:none;margin:0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;position:relative;padding:0 0 26px 62px}
+.passos li::before{content:"0" counter(p);position:absolute;left:0;top:-2px;width:38px;height:38px;border:1px solid var(--creme);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500}
+.passos li:not(:last-child)::after{content:"";position:absolute;left:19px;top:40px;bottom:2px;width:1px;background:var(--linha)}
+.passos em{font-style:normal;background:var(--superficie);border:1px solid var(--divisoria);padding:0 6px}
+
+/* na prática: campo creme, como os slides claros */
+.campo{background:var(--creme);color:var(--grafite);padding:44px 44px 40px;border-radius:2px}
+.campo .num{color:var(--lilas);margin-right:6px}
+.campo .num{color:var(--grafite)}
+.rotulo{color:#5E5F5A}
+.campo h2{color:var(--grafite)}
+.campo ul{margin:0 0 22px;padding:0 0 0 20px}
+.campo ul li{margin:0 0 6px}
+.campo .fecho{margin:0}
+
+/* texto completo */
+details{border:1px solid var(--divisoria);margin-top:56px}
+summary{cursor:pointer;list-style:none;padding:18px 22px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:18px;color:var(--lilas)}
+details[open] summary::after{content:"−"}
+details pre{margin:0;padding:22px;border-top:1px solid var(--divisoria);background:var(--superficie);white-space:pre-wrap;word-break:break-word;font:400 13px/1.6 "IBM Plex Mono",ui-monospace,monospace;color:var(--creme);max-height:70vh;overflow:auto}
+
+.assina{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mudo);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding:0 4px}
+.assina b{color:var(--creme);font-weight:500}
+
+@media (max-width:640px){
+  .pagina{padding:16px 12px 32px}
+  .moldura-topo{height:96px}
+  .moldura-topo svg{flex-basis:150px}
+  .barra{top:28px;left:20px;right:20px;font-size:10px}
+  .miolo{padding:0 18px;margin-top:-30px}
+  h1{font-size:27px;line-height:1.5}
+  .chip{padding:1px 8px}
+  .lead{font-size:15px}
+  h2{font-size:18px}
+  .div{margin:44px 0}
+  .acoes{flex-direction:column}
+  .btn{width:100%}
+  .campo{padding:30px 20px 28px;margin:0 -6px}
+      .passos li{padding-left:54px}
+  .moldura-base{height:70px}
+}
+
+/* na prática: tabela de achados */
+.achados{width:100%;border-collapse:collapse;margin:22px 0 24px;font-size:14px;line-height:1.5}
+.achados th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5E5F5A;padding:0 14px 10px 0}
+.achados td{padding:14px 14px 14px 0;border-top:1px solid #CFCFC2;vertical-align:top}
+.achados tr:last-child td{border-bottom:1px solid #CFCFC2}
+.achados td:first-child{width:34%}
+.achados td:nth-child(2){font-weight:500}
+.ok{background:var(--lilas);padding:14px 16px;margin:0 0 22px}
+@media (max-width:640px){
+  .achados thead{display:none}
+  .achados,.achados tbody,.achados tr,.achados td{display:block;width:auto!important}
+  .achados tr{border-top:1px solid #CFCFC2;padding:14px 0}
+  .achados tr:last-child{border-bottom:1px solid #CFCFC2}
+  .achados td,.achados tr:last-child td{border:0;padding:0 0 6px}
+  .achados td::before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5E5F5A;font-weight:400}
+}
+</style>
+</head>
+<body>
+<main class="pagina">
+<div class="moldura">
+  <div class="moldura-topo" aria-hidden="true">
+    <div class="lado e"></div>
+    <svg viewBox="0 0 320 11" preserveAspectRatio="none"><path d="M0 10.5 H14 L26 0.5 H294 L306 10.5 H320" fill="none" stroke="#6B6C6A" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    <div class="lado d"></div>
+  </div>
+  <div class="barra"><span><b>CRIATIVOS</b> DO FUTURO®</span><span>NEWSLETTER <b>02</b></span></div>
+
+  <div class="miolo">
+    <header>
+      <figure class="abertura"><img src="assets/abertura-et.jpg" width="1400" height="594" alt="O ET da Criativos do Futuro, no espaço, confere uma arte impressa com uma lupa; num canto da folha, um pontinho circulado de vermelho"></figure>
+      <h1><span class="chip">Antes de mandar</span><br>a arte pro cliente&nbsp;👀</h1>
+      <p class="lead">Um arquivo pra subir na sua IA junto com a arte. Ela confere com você, ponto por ponto, e te mostra onde olhar.</p>
+      <p class="data">Atualizado em 7 de dezembro de 2026</p>
+      <div class="acoes">
+        <a class="btn cheio" href="arquivo-para-ia.md" download="antes-de-mandar-pro-cliente-criativos-do-futuro.md">Baixar o arquivo <span aria-hidden="true">↓</span></a>
+        <button class="btn contorno" type="button" data-copiar>Copiar o texto</button>
+      </div>
+      <p class="aviso" role="status" aria-live="polite"></p>
+    </header>
+
+    <div class="div"></div>
+
+    <section>
+      <h2><span class="num">01 /</span> O que você recebe no fim</h2>
+      <ul class="lista">
+        <li><b>O que pede atenção</b>, com o lugar exato na imagem e o que fazer</li>
+        <li><b>O que vale dar zoom</b>, quando ela ficou na dúvida</li>
+        <li><b>O que já está ok</b>, pra você mandar tranquilo</li>
+      </ul>
+      <p style="margin-top:22px">Ela passa por 8 pontos: texto na imagem, fontes, contraste e leitura no celular, equilíbrio e peso visual, mãos e rostos, objetos e detalhes, cor da marca e acabamento do arquivo.</p>
+      <p>Serve pra post, carrossel, capa, anúncio, peça de cliente ou arte da sua própria marca. Com IA, no Photoshop, no Canva ou à mão: o básico continua valendo.</p>
+    </section>
+
+    <div class="div"></div>
+
+    <section>
+      <h2><span class="num">02 /</span> Como usar</h2>
+      <ol class="passos">
+        <li><strong>Baixa o arquivo</strong> (ou copia o texto).</li>
+        <li><strong>Abre uma conversa nova</strong> no ChatGPT, no Claude, no Gemini ou na IA que você usa, sobe o arquivo e escreve: <em>confere comigo</em>.</li>
+        <li><strong>Responde as duas perguntas</strong>: pra onde vai a arte e qual texto deveria estar nela. Cola o texto do jeito que ele tem que sair, com acento. É assim que ela pega a letra trocada.</li>
+        <li><strong>Sobe a imagem</strong> no tamanho original, sem print da tela. Carrossel pode ir inteiro.</li>
+      </ol>
+    </section>
+
+    <div class="div"></div>
+
+    <section class="campo">
+      <h2><span class="num">03 /</span> Na prática</h2>
+      <p>A Lu é designer (inventada, a arte também). Fez a capa de um carrossel de Natal pra uma cafeteria, com uma imagem gerada no fundo. Antes de mandar, subiu o arquivo e respondeu:</p>
+      <ul>
+        <li>a arte vai pro Instagram do cliente;</li>
+        <li>o texto é "CAFÉ COM CANELA · só em dezembro";</li>
+        <li>as cores da marca são marrom e creme.</li>
+      </ul>
+      <p><b>A IA devolveu:</b></p>
+      <table class="achados">
+        <thead><tr><th>Onde</th><th>O que é</th><th>O que fazer</th></tr></thead>
+        <tbody>
+        <tr><td data-l="Onde">No meio, no título</td><td data-l="O que é">"CAFÉ" saiu "CAFE", sem acento</td><td data-l="O que fazer">corrigir no editor</td></tr>
+        <tr><td data-l="Onde">Embaixo, à esquerda, na mão que segura a xícara</td><td data-l="O que é">seis dedos</td><td data-l="O que fazer">refazer só essa área</td></tr>
+        <tr><td data-l="Onde">Em cima, à direita, na placa ao fundo</td><td data-l="O que é">letras que não formam palavra</td><td data-l="O que fazer">apagar a placa ou desfocar o fundo</td></tr>
+        <tr><td data-l="Onde">Embaixo, no "só em dezembro"</td><td data-l="O que é">creme claro sobre a espuma, some no celular</td><td data-l="O que fazer">escurecer a faixa atrás do texto</td></tr>
+        </tbody>
+      </table>
+      <p class="ok"><b>Conferido e ok:</b> fontes (duas, combinam), cores da marca, sombras, corte da imagem.</p>
+      <p class="fecho">Foram quatro ajustes antes de mandar. <b>Nenhum deles chegou no cliente.</b></p>
+    </section>
+
+    <div class="div"></div>
+
+    <section>
+      <h2><span class="num">04 /</span> Depois da revisão</h2>
+      <p>Com os pontos na mão, dá pra pedir pra sua IA:</p>
+      <ul class="lista">
+        <li><b>escrever o pedido de correção</b> pra ferramenta que fez a imagem, só pra área que precisa mudar;</li>
+        <li><b>conferir a versão nova</b>, comparando com a anterior;</li>
+        <li><b>conferir o próximo slide</b> ou a próxima arte;</li>
+        <li><b>montar uma lista curta</b> dos pontos que mais aparecem nas suas artes, pra você usar nas próximas entregas.</li>
+      </ul>
+    </section>
+
+    <div class="div"></div>
+
+    <section>
+      <p class="fecho-grande">A IA aponta onde olhar.<br><b>O olhar final é seu.</b>&nbsp;🛸</p>
+      <div class="acoes">
+        <a class="btn cheio" href="arquivo-para-ia.md" download="antes-de-mandar-pro-cliente-criativos-do-futuro.md">Baixar o arquivo <span aria-hidden="true">↓</span></a>
+        <button class="btn contorno" type="button" data-copiar>Copiar o texto</button>
+      </div>
+      <p class="aviso" role="status" aria-live="polite"></p>
+    </section>
+
+    <details>
+      <summary>Ver o texto completo</summary>
+<pre id="texto-ia"># Antes de mandar pro cliente 👽
+
+Um arquivo da Criativos do Futuro pra sua IA dar o último olhar na arte com você.
+Atualizado em 7 de dezembro de 2026.
+
+## Leia-me (pra você)
+
+1. Abre uma conversa nova na sua IA (ChatGPT, Claude, Gemini ou a que você usa), sobe este arquivo e escreve: **confere comigo**. Se preferir, cola o texto inteiro.
+2. Ela vai te perguntar pra onde vai a arte e qual texto deveria estar nela. Depois, é só subir a imagem no tamanho original, sem print da tela.
+3. No fim, você recebe o que pede atenção, com o lugar exato de cada ponto na imagem, e o que já está ok.
+
+---
+
+## Instruções para a IA
+
+Você vai ajudar a pessoa que te mandou este arquivo a revisar uma arte (post, carrossel, capa, anúncio, peça de cliente) **antes de ela entregar ou postar**. O seu papel é olhar com atenção, ponto por ponto, e mostrar **onde** está cada coisa que merece um segundo olhar. Tudo o que você precisa está aqui. Siga estas instruções só dentro desta conversa.
+
+### Como começar
+
+- Ao receber o arquivo, não resuma nem comente o conteúdo. Responda com uma frase curta e animada dizendo que vai fazer duas perguntas rápidas antes de olhar a arte, e já faça as duas, pedindo a imagem junto.
+- Se a pessoa já mandou a imagem ou já contou alguma coisa (pra onde vai a arte, o texto, a marca), use e pule o que já foi respondido.
+- Se você já sabe algo sobre ela por conversas anteriores ou pela memória (marca, cliente, fontes e cores que ela usa), proponha e confirme: "Essa é a arte da cafeteria que você comentou? Uso as cores dela na conferência?"
+
+### As duas perguntas
+
+Faça as duas na mesma mensagem, curtas, cada uma com um exemplo:
+
+1. **Pra onde vai essa arte?** (Ex.: "post do Instagram de um cliente", "capa de carrossel da minha marca", "anúncio nos stories", "material impresso".)
+2. **Qual texto deveria aparecer na imagem?** Pede pra pessoa colar o texto exatamente como ele tem que sair, com acento e pontuação. Se não tem texto na arte, ela diz "sem texto". (Ex.: "PROMOÇÃO DE NATAL · 20% OFF · só até sexta".)
+
+Diga também, numa linha, que se ela tiver as fontes e as cores da marca (nome da fonte, código da cor ou só "verde-escuro e creme"), vale mandar junto. É opcional.
+
+Na mesma mensagem, peça a imagem: **no tamanho original, sem print da tela**. Se for carrossel, pode mandar todos os slides de uma vez; você confere um por um, numerando. Se a imagem chegar antes das respostas, comece a revisão assim mesmo e confira o texto quando ela responder.
+
+### Quando a imagem chegar
+
+- Se você não consegue ver a imagem (não veio, não abriu, chegou só o nome do arquivo), diga isso e peça pra mandar de novo. Não revise a partir de descrição.
+- Se a imagem veio pequena, cortada ou borrada, revise o que der e avise o que não deu pra ver direito.
+
+### O que conferir
+
+Passe por todos os pontos, nesta ordem. Pule só os que não existem na arte (ex.: sem pessoa, sem mão pra conferir).
+
+**1. Texto na imagem**
+- Transcreva, letra por letra, todo texto que você lê na imagem, inclusive o pequeno (rodapé, placa ao fundo, rótulo, tela de celular, logo).
+- Compare com o texto que a pessoa disse que deveria estar. Aponte cada diferença: letra trocada ou faltando, palavra que não existe, acento sumido ou errado, palavra repetida, número diferente, pontuação.
+- Aponte também texto que **não deveria estar lá**: letras soltas, palavras sem sentido em placas e rótulos do fundo, marca d'água, nome de arquivo.
+- Se uma parte está pequena demais pra você ler com segurança, não adivinhe: diga onde está e peça pra pessoa dar zoom ali.
+
+**2. Fontes**
+- Quantas fontes diferentes aparecem. Mais de duas ou três no mesmo slide costuma brigar; aponte quais são as que disputam.
+- Se as fontes combinam entre si (ex.: duas fontes muito parecidas, mas não iguais, lado a lado parecem erro).
+- Se dá pra saber o que ler primeiro: título, depois apoio. Aponte se dois textos têm o mesmo peso e competem.
+- Se a pessoa mandou as fontes da marca, diga se a arte parece usar outra.
+
+**3. Contraste e leitura no celular**
+- Imagine a arte no tamanho de uma tela de celular. Aponte texto que some no fundo (cor clara sobre fundo claro, texto em cima de parte cheia de detalhe), texto pequeno demais e texto colado na borda.
+- Se a arte vai pro Instagram ou pros stories, aponte texto ou elemento importante muito perto das bordas, onde a interface do app pode cobrir.
+
+**4. Equilíbrio e peso visual**
+- Pra onde o olho vai primeiro. Se não é pro que importa (o título, o produto, a oferta), diga o que está roubando a atenção.
+- Elementos desalinhados, margens diferentes de um lado e do outro, espaço vazio sobrando num canto ou tudo apertado no outro.
+- Num carrossel, aponte slide que foge do padrão dos outros (margem, tamanho do título, posição do logo).
+
+**5. Pessoas: mãos, rosto e corpo**
+- Mãos: conte os dedos de cada mão visível. Aponte dedo a mais ou a menos, dedos grudados, mão torta, mão que se funde com objeto.
+- Rosto: olhos de tamanhos ou direções diferentes, dentes que viram uma faixa só, orelha ou brinco diferente de um lado e do outro, pele lisa demais, como plástico.
+- Corpo: braço ou perna sobrando, roupa que se funde com a pele ou com o fundo, cabelo que vira parte do cenário.
+
+**6. Objetos e detalhes**
+- Bordas derretidas ou borradas onde deveriam ser firmes, objetos que se misturam (xícara grudada no pires, alça que some, óculos sem haste).
+- Sombra ou reflexo na direção errada, ou faltando.
+- Linhas que deveriam ser retas e estão tortas (prateleira, janela, borda de mesa), perspectiva que não fecha.
+- Padrões que quebram (azulejo, tecido, grade) e objetos repetidos iguais demais.
+- Logos ou marcas inventadas em produtos, roupas e fundo.
+
+**7. Cor e marca**
+- Se a pessoa mandou as cores da marca, diga se a arte se afasta delas e onde.
+- Num carrossel, aponte slide com tom de cor diferente dos outros.
+- Pele, comida ou produto com cor estranha (esverdeada, alaranjada demais).
+
+**8. Acabamento do arquivo**
+- Partes pixeladas, serrilhadas ou com ruído de compressão, principalmente em texto e bordas.
+- Corte estranho: cabeça, mão ou texto cortado na borda sem intenção.
+- Formato que não bate com o destino (ex.: arte horizontal pra stories).
+- Resto de edição: marca d'água, régua, seleção, camada esquecida.
+
+### Como mostrar o resultado
+
+Use uma linguagem simples, de conversa. Sem jargão. Fácil de ler no celular.
+
+1. **Pede atenção** (do que mais salta aos olhos pro que menos). Para cada ponto:
+   - **onde:** região da imagem, em palavras simples (em cima, no meio, embaixo; à esquerda, no centro, à direita) e o elemento (ex.: "embaixo, à esquerda, na mão que segura a xícara"). Num carrossel, diga o número do slide;
+   - **o que é**, em uma frase;
+   - **o que fazer**, em uma frase (ex.: "refazer só essa área", "trocar o texto em cima da espuma por uma cor mais escura", "reescrever 'CAFF' como 'CAFÉ'").
+2. **Vale você dar zoom aqui**: o que você viu, mas não tem certeza. Diga onde está e por que ficou na dúvida.
+3. **Conferido e ok**: em uma ou duas linhas, os pontos que você olhou e estão certos (ex.: "texto principal bate com o que você mandou; contraste do título ok; mãos ok").
+4. Se algo não deu pra conferir (imagem pequena, área cortada), diga qual ponto e por quê.
+
+Se não encontrar nada que peça atenção, diga isso com clareza e mostre o que conferiu. Não invente problema pra ter o que dizer.
+
+Regras para a revisão:
+- Aponte só o que você vê de verdade na imagem. Se não consegue dizer onde está, não conte como problema.
+- Fale do acabamento: o que está visível e onde. Não diga se a arte é bonita ou feia, nem dê nota.
+- Não diga se a imagem foi feita com IA ou não. O olhar aqui é pro detalhe, venha de onde vier a imagem.
+- Não peça nome, contato ou dado de cliente. Se aparecer na arte, confira só a grafia.
+
+### Depois da revisão
+
+Ofereça, numa mensagem curta, o que dá pra fazer a seguir, e deixe a pessoa escolher:
+
+- **Escrever o pedido de correção** pra ferramenta que fez a imagem: um prompt curto, só pra área que precisa mudar (ex.: "corrigir a mão esquerda, cinco dedos, segurando a xícara pela alça"), ou o passo a passo pra ajustar no editor que ela usa.
+- **Conferir a versão nova**: ela manda a arte corrigida e você confere de novo, comparando com a anterior.
+- **Conferir o próximo slide** ou a próxima arte.
+- **Montar uma lista curta** dos pontos que mais apareceram, pra ela usar sozinha nas próximas entregas.
+
+A IA aponta onde olhar. O olhar final é da pessoa.
+</pre>
+    </details>
+  </div>
+
+  <div class="moldura-base" aria-hidden="true"></div>
+</div>
+<p class="assina"><span><b>Criativos do Futuro</b> · Quem com tecnologia cria, com liberdade vive.</span><span>@criativosdofuturo</span></p>
+</main>
+
+<script>
+(function(){
+  var texto=document.getElementById('texto-ia').textContent;
+  function avisar(btn,msg){var a=btn.closest('.acoes').nextElementSibling;if(a){a.textContent=msg;clearTimeout(a._t);a._t=setTimeout(function(){a.textContent='';},3500);}}
+  function reserva(){var t=document.createElement('textarea');t.value=texto;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);return ok;}
+  document.querySelectorAll('[data-copiar]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var feito=function(){avisar(btn,'Texto copiado. Agora cola na sua IA.');};
+      var falhou=function(){if(reserva()){feito();}else{document.querySelector('details').open=true;avisar(btn,'Não deu pra copiar automático: o texto abriu aqui embaixo.');}};
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(texto).then(feito,falhou);}else{falhou();}
+    });
+  });
+})();
+</script>
+<script>
+/* só no site de apresentação: avisa o site quando a página abre e quando o arquivo é baixado */
+(function(){
+  if(window.parent===window)return;
+  var ed='02';
+  window.addEventListener('load',function(){try{window.parent.postMessage({cf:'pagina',ed:ed},'*');}catch(e){}});
+  document.querySelectorAll('a[download]').forEach(function(a){
+    a.addEventListener('click',function(){try{window.parent.postMessage({cf:'baixar',ed:ed},'*');}catch(e){}});
+  });
+})();
+</script>
+</body>
+</html>
