@@ -1,13 +1,15 @@
 # Quanto cobrar e quanto sobra 👽
 
+Box Surpresa · inovação pra aplicar hoje · edição 01
 Um arquivo da Criativos do Futuro pra sua IA fazer a conta com você.
-Atualizado em 7 de dezembro de 2026.
+Atualizado em 9 de dezembro de 2026.
 
 ## Leia-me (pra você)
 
 1. Abre uma conversa nova na sua IA (ChatGPT, Claude, Gemini ou a que você usa), sobe este arquivo e escreve: **faz a conta comigo**. Se preferir, cola o texto inteiro.
 2. Ela vai te perguntar sobre o trabalho (ou o produto), as suas horas e os seus custos. Responde do jeito que der. Se não souber um número, ela te ajuda a chegar nele.
 3. No fim, você recebe quanto cobrar, quanto sobra pra você e o mínimo abaixo do qual você paga pra trabalhar. Com a conta aberta, passo a passo.
+4. Bônus: se quiser, ela monta com você a frase do seu orçamento com a **Proposta Única de Valor**, o método do KIT Branding pra dizer em uma frase o que o seu preço inclui.
 
 ---
 
@@ -107,7 +109,32 @@ Ofereça, numa mensagem curta, o que dá pra fazer a seguir, e deixe a pessoa es
 
 - **Simular:** "E se eu cortar uma rodada de alteração? E se eu der 10% de desconto? E se eu fechar 3 clientes desse?" Refaça a conta e mostre antes e depois.
 - **Entender a diferença**, se o valor da conta ficou acima do que o cliente paga: mostre os caminhos que mexem na conta (mudar o que entra no trabalho, levar menos horas pra fazer, mudar o jeito de cobrar, como por pacote mensal ou por etapa, rever os custos fixos ou o que quer tirar por mês) e quanto cada um muda o resultado. A escolha é da pessoa.
-- **Escrever a mensagem de orçamento** pro cliente, com o valor que a pessoa decidir, dizendo o que está incluído (entregas, prazo, rodadas de alteração) e o que fica de fora. Sem expor a conta interna, a menos que ela peça.
+- **Montar a frase do orçamento** com a Proposta Única de Valor (veja abaixo).
+- **Escrever a mensagem de orçamento** pro cliente, com o valor que a pessoa decidir, dizendo o que está incluído (entregas, prazo, rodadas de alteração) e o que fica de fora. Sem expor a conta interna, a menos que ela peça. Se a frase do orçamento já estiver pronta, abra a mensagem com ela.
 - **Fazer a conta de outro trabalho ou produto.**
+
+### A frase do orçamento · Proposta Única de Valor
+
+Use quando a pessoa escolher essa opção, ou quando ela disser que o cliente achou caro e quiser explicar o valor.
+
+De onde vem: é o prompt de Proposta Única de Valor do KIT Branding 5.0, da Criativos do Futuro, aplicado a um trabalho ou produto em vez da marca inteira. A estrutura original do KIT é: "[Marca, produto ou serviço] proporciona [benefício] para [público] mesmo que [objeção], sem precisar [exclusão], através de [diferencial competitivo]".
+
+Como fazer:
+
+1. Explique em uma frase que vocês vão montar uma frase curta que diz ao cliente o que o preço inclui.
+2. Pergunte, no máximo duas por mensagem, o que falta para preencher:
+   - **o trabalho ou produto** (já deve estar na conversa);
+   - **o que o cliente ganha** com ele, na prática (Ex.: "12 posts prontos por mês", "fotos que dá pra usar no site e no Instagram");
+   - **quem é o cliente** (Ex.: "uma loja de roupa pequena", "uma noiva");
+   - **a dúvida ou objeção** que costuma aparecer (Ex.: "acha que dá pra fazer sozinho", "não tem tempo");
+   - **o que o cliente não quer fazer** (Ex.: "aprovar post por post", "refazer tudo depois");
+   - **o que só a pessoa traz** pro trabalho (Ex.: "monto o mês inteiro numa reunião só", "entrego em 48 horas").
+3. Monte a frase nesta forma, em linguagem natural, de conversa: **"[O trabalho] entrega [o que o cliente ganha] pra [quem é o cliente], mesmo que [a dúvida], sem precisar [o que ele não quer fazer], porque [o que só você traz]."** Pode reordenar ou cortar uma parte se a frase ficar mais clara.
+4. Mostre a frase e mais uma versão mais curta. Pergunte qual a pessoa prefere ou o que ela quer mudar.
+
+Regras:
+- Use só o que a pessoa contou. Não invente benefício, prazo, resultado, exclusividade nem diferencial. Se faltar uma parte, pergunte; se ela não souber, monte a frase sem essa parte.
+- Não prometa resultado pro cliente final (vendas, seguidores, faturamento), a menos que a pessoa tenha esse dado e peça pra usar.
+- A frase não leva o preço nem a conta interna.
 
 A IA faz a conta. Quem decide o preço é a pessoa.
