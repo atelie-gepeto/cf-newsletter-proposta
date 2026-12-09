@@ -4,23 +4,26 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antes de mandar a arte pro cliente · Criativos do Futuro</title>
-<!-- RASCUNHO · newsletter CF · edição 02 · 07/12/2026 · não publicado.
-     Texto: ../texto/pagina.md, sem alteração. Arquivo baixado: arquivo-para-ia.md (cópia de ../texto/). -->
+<title>Antes de mandar a arte pro cliente · Box Surpresa · Criativos do Futuro</title>
+<!-- RASCUNHO · Box Surpresa · edição 02 · 09/12/2026 · não publicado.
+     Texto: ../texto/pagina.md, sem alteração. Arquivo baixado: arquivo-para-ia.md (cópia de ../texto/).
+     JS só para copiar o texto e mostrar o "valeu" da enquete (lê o #valeu-N do endereço; nada é enviado). -->
 <style>
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-light.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-medium.woff2) format("woff2");font-weight:500 700;font-display:swap}
 :root{
   --grafite:#101215;--superficie:#181B1E;--creme:#FAFAED;--claro:#FFFFF2;--lilas:#E9E3F4;
-  --linha:#6B6C6A;--divisoria:#34373A;--apoio:#B8B9B0;--mudo:#8E8F89;
+  --linha:#6B6C6A;--divisoria:#34373A;--apoio:#B8B9B0;--mudo:#8E8F89;--texto:#E6E6DA;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--grafite);color:var(--creme);font-family:"IBM Plex Mono",ui-monospace,"Courier New",monospace;font-weight:400;font-size:15px;line-height:1.65}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--grafite);color:var(--texto);font-family:"IBM Plex Mono",ui-monospace,"Courier New",monospace;font-weight:300;font-size:15px;line-height:1.7}
 a{color:var(--lilas)}
+strong,b{font-weight:500;color:var(--claro)}
 .pagina{max-width:880px;margin:0 auto;padding:28px 20px 40px}
 
-/* moldura técnica: contorno fino, recorte no topo, laterais abertas */
+/* moldura técnica */
 .moldura{position:relative}
 .moldura-topo{display:flex;align-items:flex-start;height:120px}
 .moldura-topo .lado{flex:1;height:100%;border-top:1px solid var(--linha);margin-top:10px}
@@ -28,37 +31,42 @@ a{color:var(--lilas)}
 .moldura-topo .lado.d{border-right:1px solid var(--linha);border-top-right-radius:18px}
 .moldura-topo svg{flex:0 0 320px;height:11px;display:block}
 .moldura-base{height:110px;border:1px solid var(--linha);border-top:0;border-radius:0 0 18px 18px}
-.barra{position:absolute;top:34px;left:36px;right:36px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
-.barra b{font-weight:500}
-.abertura{margin:0 0 34px}
-.abertura img{display:block;width:100%;height:auto;background:var(--superficie)}
-.ponte{font-size:15px;margin:26px 0 0;padding-top:18px;border-top:1px solid var(--divisoria);max-width:44em}
-.ponte a{font-weight:500}
-.miolo{padding:0 64px;margin-top:-40px}
+.barra{position:absolute;top:34px;left:36px;right:36px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--creme);font-weight:400}
+.barra b{font-weight:500;color:var(--creme)}
+.miolo{padding:0 64px;margin-top:-50px}
+
+/* nome da série */
+.serie{text-transform:uppercase;margin:0 0 34px}
+.serie .nome{font-size:40px;line-height:1.15;letter-spacing:.06em;font-weight:500;color:var(--creme);margin:0}
+.serie .sub{font-size:12px;letter-spacing:.16em;color:var(--lilas);margin:10px 0 0;font-weight:400}
+
+/* valeu da enquete */
+.valeu{display:none;background:var(--lilas);color:var(--grafite);padding:16px 20px;margin:0 0 30px;font-size:15px;line-height:1.55;font-weight:400;border-radius:2px}
+.valeu.on{display:block}
+.valeu b{color:var(--grafite);font-weight:500}
+.valeu em{font-style:normal;font-weight:500}
+
+/* imagem com frase */
+.frase{margin:0 auto 18px;max-width:560px}
+.frase img{display:block;width:100%;height:auto;background:#060608}
+.frase figcaption{font-size:12px;line-height:1.6;color:var(--mudo);margin-top:12px;font-weight:400}
 
 /* tipografia */
-h1,h2{text-transform:uppercase;font-weight:400;letter-spacing:.01em;margin:0}
-h1{font-size:44px;line-height:1.45}
+h1,h2{text-transform:uppercase;font-weight:400;letter-spacing:.01em;margin:0;color:var(--creme)}
+h1{font-size:44px;line-height:1.45;margin-top:46px}
 .chip{background:var(--creme);color:var(--grafite);font-weight:500;padding:1px 12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 h2{font-size:22px;line-height:1.35;margin:0 0 22px}
-h2 b{font-weight:500}
 .num{color:var(--lilas);margin-right:6px}
-.campo .num{color:var(--grafite)}
-.rotulo{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo);margin:0 0 14px}
 .lead{font-size:17px;max-width:40em;margin:26px 0 8px}
-.data{font-size:12px;color:var(--mudo);margin:0}
+.data{font-size:12px;color:var(--mudo);margin:0;font-weight:400}
 p{margin:0 0 16px}
-strong,b{font-weight:500}
-.fecho-grande{font-size:24px;line-height:1.45;margin:0}
-@media (max-width:640px){.fecho-grande{font-size:19px}}
-.cuidado{font-size:13px;color:var(--apoio)}
+.fecho-grande{font-size:24px;line-height:1.45;margin:0;color:var(--creme);font-weight:400}
 
-/* divisória com pontos nas pontas */
 .div{position:relative;height:1px;background:var(--linha);margin:56px 0}
 .div::before,.div::after{content:"";position:absolute;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--linha)}
 .div::before{left:0}.div::after{right:0}
 
-/* botões: pílula lilás preenchida conduz; contorno é alternativa */
+/* botões */
 .acoes{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 28px;border-radius:999px;font:500 14px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--lilas);transition:background .15s,color .15s,border-color .15s}
 .btn.cheio{background:var(--lilas);color:var(--grafite)}
@@ -66,75 +74,111 @@ strong,b{font-weight:500}
 .btn.contorno{background:transparent;color:var(--creme);border-color:var(--creme)}
 .btn.contorno:hover{background:var(--creme);color:var(--grafite)}
 .btn:focus-visible{outline:2px solid var(--creme);outline-offset:3px}
-.aviso{font-size:12px;color:var(--lilas);min-height:1.4em;margin:10px 0 0}
+.aviso{font-size:12px;color:var(--lilas);min-height:1.4em;margin:10px 0 0;font-weight:400}
 
-/* listas com divisórias finas (como as listas do feed) */
 .lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--divisoria)}
 .lista li{padding:16px 0 16px 34px;border-bottom:1px solid var(--divisoria);position:relative}
 .lista li::before{content:"→";position:absolute;left:0;color:var(--lilas)}
 .lista b{color:var(--lilas)}
+.selo{background:var(--lilas);color:var(--grafite)!important;padding:0 6px}
 
-/* passos com marcador de etapa */
 .passos{list-style:none;margin:0;padding:0;counter-reset:p}
 .passos li{counter-increment:p;position:relative;padding:0 0 26px 62px}
-.passos li::before{content:"0" counter(p);position:absolute;left:0;top:-2px;width:38px;height:38px;border:1px solid var(--creme);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500}
+.passos li::before{content:"0" counter(p);position:absolute;left:0;top:-2px;width:38px;height:38px;border:1px solid var(--creme);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--creme)}
 .passos li:not(:last-child)::after{content:"";position:absolute;left:19px;top:40px;bottom:2px;width:1px;background:var(--linha)}
-.passos em{font-style:normal;background:var(--superficie);border:1px solid var(--divisoria);padding:0 6px}
+.passos em{font-style:normal;background:var(--superficie);border:1px solid var(--divisoria);padding:0 6px;color:var(--creme)}
 
-/* na prática: campo creme, como os slides claros */
-.campo{background:var(--creme);color:var(--grafite);padding:44px 44px 40px;border-radius:2px}
-.campo .num{color:var(--lilas);margin-right:6px}
-.campo .num{color:var(--grafite)}
-.rotulo{color:#5E5F5A}
+/* na prática: campo creme */
+.campo{background:var(--creme);color:#2A2C2F;padding:44px 44px 40px;border-radius:2px;font-weight:400}
+.campo b,.campo strong{color:var(--grafite);font-weight:500}
 .campo h2{color:var(--grafite)}
+.campo .num{color:var(--grafite)}
 .campo ul{margin:0 0 22px;padding:0 0 0 20px}
 .campo ul li{margin:0 0 6px}
+.conta{width:100%;border-collapse:collapse;margin:22px 0 22px;font-size:15px}
+.conta td{padding:13px 0;border-top:1px solid #CFCFC2;vertical-align:baseline}
+.conta tr:last-child td{border-bottom:1px solid #CFCFC2}
+.conta td:last-child{text-align:right;white-space:nowrap;font-weight:500;padding-left:16px;color:var(--grafite)}
+.conta tr.destaque td{background:var(--lilas);border-top-color:var(--lilas);font-size:17px}
+.conta tr.destaque td:first-child{padding-left:14px}
+.conta tr.destaque td:last-child{padding-right:14px}
+.conta .nota{color:#5E5F5A;font-size:13px}
 .campo .fecho{margin:0}
 
-/* texto completo */
+/* método da semana */
+.metodo-ref{font-size:13px;color:var(--apoio);font-weight:400}
+.molde{border:1px solid var(--linha);border-radius:14px;padding:26px 26px 24px;margin:26px 0;font-size:16px;line-height:2.05;color:var(--creme);font-weight:400}
+.molde .rot{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mudo);line-height:1.4;margin:0 0 14px}
+.molde i{font-style:normal;border:1px dashed var(--lilas);color:var(--lilas);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.molde i b{color:var(--lilas)}
+.exemplo{border-left:2px solid var(--lilas);padding:4px 0 4px 20px;margin:0 0 22px;font-size:16px;line-height:1.7;color:var(--texto)}
+.exemplo b{color:var(--lilas)}
+
+/* compartilhar */
+.compartilhar{border:1px solid var(--linha);border-radius:14px;padding:30px 30px 32px;margin-top:56px}
+.compartilhar h2{margin:0 0 6px}
+.compartilhar .acoes{margin-top:22px}
+
 details{border:1px solid var(--divisoria);margin-top:56px}
-summary{cursor:pointer;list-style:none;padding:18px 22px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+summary{cursor:pointer;list-style:none;padding:18px 22px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;color:var(--creme);font-weight:400}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:18px;color:var(--lilas)}
 details[open] summary::after{content:"−"}
 details pre{margin:0;padding:22px;border-top:1px solid var(--divisoria);background:var(--superficie);white-space:pre-wrap;word-break:break-word;font:400 13px/1.6 "IBM Plex Mono",ui-monospace,monospace;color:var(--creme);max-height:70vh;overflow:auto}
 
-.assina{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mudo);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding:0 4px}
+.assina{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mudo);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding:0 4px;font-weight:400}
 .assina b{color:var(--creme);font-weight:500}
 
 @media (max-width:640px){
+  body{font-size:15px}
   .pagina{padding:16px 12px 32px}
   .moldura-topo{height:96px}
   .moldura-topo svg{flex-basis:150px}
   .barra{top:28px;left:20px;right:20px;font-size:10px}
-  .miolo{padding:0 18px;margin-top:-30px}
-  h1{font-size:27px;line-height:1.5}
+  .miolo{padding:0 18px;margin-top:-40px}
+  .serie .nome{font-size:28px}
+  .serie .sub{font-size:11px}
+  .frase{margin-left:-12px;margin-right:-12px}
+  .frase figcaption{padding:0 12px}
+  h1{font-size:27px;line-height:1.5;margin-top:38px}
   .chip{padding:1px 8px}
-  .lead{font-size:15px}
+  .lead{font-size:16px}
   h2{font-size:18px}
   .div{margin:44px 0}
   .acoes{flex-direction:column}
   .btn{width:100%}
   .campo{padding:30px 20px 28px;margin:0 -6px}
-      .passos li{padding-left:54px}
+  .conta{font-size:14px}
+  .conta tr.destaque td{font-size:15px}
+  .passos li{padding-left:54px}
+  .molde{padding:20px 16px;font-size:15px;line-height:2.1}
+  .molde i{white-space:normal}
+  .exemplo{font-size:15px}
+  .compartilhar{padding:24px 18px 26px}
+  .fecho-grande{font-size:19px}
   .moldura-base{height:70px}
 }
 
-/* na prática: tabela de achados */
-.achados{width:100%;border-collapse:collapse;margin:22px 0 24px;font-size:14px;line-height:1.5}
-.achados th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5E5F5A;padding:0 14px 10px 0}
-.achados td{padding:14px 14px 14px 0;border-top:1px solid #CFCFC2;vertical-align:top}
-.achados tr:last-child td{border-bottom:1px solid #CFCFC2}
-.achados td:first-child{width:34%}
-.achados td:nth-child(2){font-weight:500}
-.ok{background:var(--lilas);padding:14px 16px;margin:0 0 22px}
+/* 02: tabela da revisão (onde / o que é / o que fazer) */
+.revisao{width:100%;border-collapse:collapse;margin:22px 0 22px;font-size:14px;line-height:1.55}
+.revisao th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:#5E5F5A;padding:0 14px 10px 0}
+.revisao td{padding:13px 14px 13px 0;border-top:1px solid #CFCFC2;vertical-align:top}
+.revisao tr:last-child td{border-bottom:1px solid #CFCFC2}
+.revisao td:first-child{color:var(--grafite);font-weight:500;width:34%}
+.ok{background:var(--lilas);padding:12px 14px;margin:0 0 18px}
+/* 03: usos da Lu */
+.uso{border-top:1px solid #CFCFC2;padding:18px 0 4px}
+.uso h3{margin:0 0 10px;font-size:16px;font-weight:500;text-transform:uppercase;letter-spacing:.02em;color:var(--grafite)}
+.uso ul{margin:0 0 14px}
+.essencial{background:var(--lilas);padding:12px 14px;margin:0 0 18px}
 @media (max-width:640px){
-  .achados thead{display:none}
-  .achados,.achados tbody,.achados tr,.achados td{display:block;width:auto!important}
-  .achados tr{border-top:1px solid #CFCFC2;padding:14px 0}
-  .achados tr:last-child{border-bottom:1px solid #CFCFC2}
-  .achados td,.achados tr:last-child td{border:0;padding:0 0 6px}
-  .achados td::before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5E5F5A;font-weight:400}
+  .revisao thead{display:none}
+  .revisao,.revisao tbody,.revisao tr,.revisao td{display:block;width:100%}
+  .revisao tr{border-top:1px solid #CFCFC2;padding:12px 0}
+  .revisao tr:last-child{border-bottom:1px solid #CFCFC2}
+  .revisao td,.revisao tr:last-child td{border:0;padding:2px 0}
+  .revisao td:first-child{width:auto}
+  .revisao td[data-r]::before{content:attr(data-r) " ";font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5E5F5A}
 }
 </style>
 </head>
@@ -146,14 +190,25 @@ details pre{margin:0;padding:22px;border-top:1px solid var(--divisoria);backgrou
     <svg viewBox="0 0 320 11" preserveAspectRatio="none"><path d="M0 10.5 H14 L26 0.5 H294 L306 10.5 H320" fill="none" stroke="#6B6C6A" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
     <div class="lado d"></div>
   </div>
-  <div class="barra"><span><b>CRIATIVOS</b> DO FUTURO®</span><span>NEWSLETTER <b>02</b></span></div>
+  <div class="barra"><span><b>CRIATIVOS</b> DO FUTURO®</span><span>EDIÇÃO <b>02</b></span></div>
 
   <div class="miolo">
     <header>
-      <figure class="abertura"><img src="assets/abertura-et.jpg" width="1400" height="594" alt="O ET da Criativos do Futuro, no espaço, confere uma arte impressa com uma lupa; num canto da folha, um pontinho circulado de vermelho"></figure>
+      <div class="serie">
+        <p class="nome">Box Surpresa</p>
+        <p class="sub">Inovação pra aplicar hoje</p>
+      </div>
+
+      <div class="valeu" id="valeu" role="status" aria-live="polite"><b>Valeu!</b> 👽 <span data-voto></span></div>
+
+      <figure class="frase">
+        <img src="assets/frase-rams.jpg" width="1080" height="1350" alt="“Bom design é minucioso até o último detalhe.” Dieter Rams. Acima da frase, uma lupa de metal cromado e iridescente sobre uma placa espelhada, no meio de uma explosão de luz.">
+        <figcaption>Dieter Rams, designer alemão, pôs essa ideia entre os seus dez princípios do bom design. É o oitavo.</figcaption>
+      </figure>
+
       <h1><span class="chip">Antes de mandar</span><br>a arte pro cliente&nbsp;👀</h1>
-      <p class="lead">Um arquivo pra subir na sua IA junto com a arte. Ela confere com você, ponto por ponto, e te mostra onde olhar.</p>
-      <p class="data">Atualizado em 7 de dezembro de 2026</p>
+      <p class="lead">Um <b>arquivo pra subir na sua IA</b> junto com a arte. Ela confere com você, <b>ponto por ponto</b>, e te mostra <b>onde olhar</b>.</p>
+      <p class="data">Atualizado em 9 de dezembro de 2026</p>
       <div class="acoes">
         <a class="btn cheio" href="arquivo-para-ia.md" download="antes-de-mandar-pro-cliente-criativos-do-futuro.md">Baixar o arquivo <span aria-hidden="true">↓</span></a>
         <button class="btn contorno" type="button" data-copiar>Copiar o texto</button>
@@ -170,8 +225,8 @@ details pre{margin:0;padding:22px;border-top:1px solid var(--divisoria);backgrou
         <li><b>O que vale dar zoom</b>, quando ela ficou na dúvida</li>
         <li><b>O que já está ok</b>, pra você mandar tranquilo</li>
       </ul>
-      <p style="margin-top:22px">Ela passa por 8 pontos: texto na imagem, fontes, contraste e leitura no celular, equilíbrio e peso visual, mãos e rostos, objetos e detalhes, cor da marca e acabamento do arquivo.</p>
-      <p>Serve pra post, carrossel, capa, anúncio, peça de cliente ou arte da sua própria marca. Com IA, no Photoshop, no Canva ou à mão: o básico continua valendo.</p>
+      <p style="margin-top:22px">Ela passa por <b>8 pontos</b>: texto na imagem, fontes, contraste e leitura no celular, equilíbrio e peso visual, mãos e rostos, objetos e detalhes, cor da marca e acabamento do arquivo.</p>
+      <p>Serve pra post, carrossel, capa, anúncio, peça de cliente ou arte da <b>sua própria marca</b>. Com IA, no Photoshop, no Canva ou à mão: <b>o básico</b> continua valendo.</p>
     </section>
 
     <div class="div"></div>
@@ -181,8 +236,8 @@ details pre{margin:0;padding:22px;border-top:1px solid var(--divisoria);backgrou
       <ol class="passos">
         <li><strong>Baixa o arquivo</strong> (ou copia o texto).</li>
         <li><strong>Abre uma conversa nova</strong> no ChatGPT, no Claude, no Gemini ou na IA que você usa, sobe o arquivo e escreve: <em>confere comigo</em>.</li>
-        <li><strong>Responde as duas perguntas</strong>: pra onde vai a arte e qual texto deveria estar nela. Cola o texto do jeito que ele tem que sair, com acento. É assim que ela pega a letra trocada.</li>
-        <li><strong>Sobe a imagem</strong> no tamanho original, sem print da tela. Carrossel pode ir inteiro.</li>
+        <li><strong>Responde as duas perguntas</strong>: pra onde vai a arte e qual texto deveria estar nela. Cola o texto do jeito que ele tem que sair, <strong>com acento</strong>. É assim que ela pega a letra trocada.</li>
+        <li><strong>Sobe a imagem</strong> no tamanho original, <strong>sem print da tela</strong>. Carrossel pode ir inteiro.</li>
       </ol>
     </section>
 
@@ -190,24 +245,24 @@ details pre{margin:0;padding:22px;border-top:1px solid var(--divisoria);backgrou
 
     <section class="campo">
       <h2><span class="num">03 /</span> Na prática</h2>
-      <p>A Lu é designer (inventada, a arte também). Fez a capa de um carrossel de Natal pra uma cafeteria, com uma imagem gerada no fundo. Antes de mandar, subiu o arquivo e respondeu:</p>
+      <p>A <b>Lu</b> é designer (inventada, a arte também). Fez a capa de um carrossel de Natal pra uma cafeteria, com uma imagem gerada no fundo. Antes de mandar, subiu o arquivo e respondeu:</p>
       <ul>
-        <li>a arte vai pro Instagram do cliente;</li>
-        <li>o texto é "CAFÉ COM CANELA · só em dezembro";</li>
-        <li>as cores da marca são marrom e creme.</li>
+        <li>a arte vai pro <b>Instagram do cliente</b>;</li>
+        <li>o texto é <b>"CAFÉ COM CANELA · só em dezembro"</b>;</li>
+        <li>as cores da marca são <b>marrom e creme</b>.</li>
       </ul>
-      <p><b>A IA devolveu:</b></p>
-      <table class="achados">
+      <p>A IA devolveu:</p>
+      <table class="revisao">
         <thead><tr><th>Onde</th><th>O que é</th><th>O que fazer</th></tr></thead>
         <tbody>
-        <tr><td data-l="Onde">No meio, no título</td><td data-l="O que é">"CAFÉ" saiu "CAFE", sem acento</td><td data-l="O que fazer">corrigir no editor</td></tr>
-        <tr><td data-l="Onde">Embaixo, à esquerda, na mão que segura a xícara</td><td data-l="O que é">seis dedos</td><td data-l="O que fazer">refazer só essa área</td></tr>
-        <tr><td data-l="Onde">Em cima, à direita, na placa ao fundo</td><td data-l="O que é">letras que não formam palavra</td><td data-l="O que fazer">apagar a placa ou desfocar o fundo</td></tr>
-        <tr><td data-l="Onde">Embaixo, no "só em dezembro"</td><td data-l="O que é">creme claro sobre a espuma, some no celular</td><td data-l="O que fazer">escurecer a faixa atrás do texto</td></tr>
+          <tr><td>No meio, no título</td><td data-r="O que é:">"CAFÉ" saiu "CAFE", sem acento</td><td data-r="O que fazer:">corrigir no editor</td></tr>
+          <tr><td>Embaixo, à esquerda, na mão que segura a xícara</td><td data-r="O que é:">seis dedos</td><td data-r="O que fazer:">refazer só essa área</td></tr>
+          <tr><td>Em cima, à direita, na placa ao fundo</td><td data-r="O que é:">letras que não formam palavra</td><td data-r="O que fazer:">apagar a placa ou desfocar o fundo</td></tr>
+          <tr><td>Embaixo, no "só em dezembro"</td><td data-r="O que é:">creme claro sobre a espuma, some no celular</td><td data-r="O que fazer:">escurecer a faixa atrás do texto</td></tr>
         </tbody>
       </table>
       <p class="ok"><b>Conferido e ok:</b> fontes (duas, combinam), cores da marca, sombras, corte da imagem.</p>
-      <p class="fecho">Foram quatro ajustes antes de mandar. <b>Nenhum deles chegou no cliente.</b></p>
+      <p class="fecho">Foram <b>quatro ajustes</b> antes de mandar. <b>Nenhum</b> deles chegou no cliente.</p>
     </section>
 
     <div class="div"></div>
@@ -226,7 +281,7 @@ details pre{margin:0;padding:22px;border-top:1px solid var(--divisoria);backgrou
     <div class="div"></div>
 
     <section>
-      <p class="fecho-grande">A IA aponta onde olhar.<br><b>O olhar final é seu.</b>&nbsp;🛸</p>
+      <p class="fecho-grande">A IA aponta onde olhar.<br>O <b>olhar final</b> é seu.&nbsp;🛸</p>
       <div class="acoes">
         <a class="btn cheio" href="arquivo-para-ia.md" download="antes-de-mandar-pro-cliente-criativos-do-futuro.md">Baixar o arquivo <span aria-hidden="true">↓</span></a>
         <button class="btn contorno" type="button" data-copiar>Copiar o texto</button>
@@ -234,12 +289,20 @@ details pre{margin:0;padding:22px;border-top:1px solid var(--divisoria);backgrou
       <p class="aviso" role="status" aria-live="polite"></p>
     </section>
 
+    <section class="compartilhar">
+      <h2>Conhece alguém que já mandou arte com <b>dedo a mais</b>? 👇</h2>
+      <div class="acoes">
+        <a class="btn contorno" href="https://wa.me/?text=Lembrei%20de%20voc%C3%AA%20%F0%9F%91%80%20A%20Criativos%20do%20Futuro%20tem%20um%20arquivo%20que%20voc%C3%AA%20sobe%20na%20IA%20junto%20com%20a%20arte%20e%20ela%20te%20mostra%20onde%20olhar%20antes%20de%20mandar%20pro%20cliente.%20T%C3%A1%20aqui%3A%20https%3A%2F%2Fatelie-gepeto.github.io%2Fcf-newsletter-proposta%2Fedicoes%2F02%2Fpagina.html" target="_blank" rel="noopener">Quero compartilhar <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
     <details>
       <summary>Ver o texto completo</summary>
 <pre id="texto-ia"># Antes de mandar pro cliente 👽
 
+Box Surpresa · inovação pra aplicar hoje · edição 02
 Um arquivo da Criativos do Futuro pra sua IA dar o último olhar na arte com você.
-Atualizado em 7 de dezembro de 2026.
+Atualizado em 9 de dezembro de 2026.
 
 ## Leia-me (pra você)
 
@@ -352,18 +415,28 @@ Ofereça, numa mensagem curta, o que dá pra fazer a seguir, e deixe a pessoa es
 - **Conferir o próximo slide** ou a próxima arte.
 - **Montar uma lista curta** dos pontos que mais apareceram, pra ela usar sozinha nas próximas entregas.
 
-A IA aponta onde olhar. O olhar final é da pessoa.
-</pre>
+A IA aponta onde olhar. O olhar final é da pessoa.</pre>
     </details>
   </div>
-
   <div class="moldura-base" aria-hidden="true"></div>
 </div>
 <p class="assina"><span><b>Criativos do Futuro</b> · Quem com tecnologia cria, com liberdade vive.</span><span>@criativosdofuturo</span></p>
 </main>
-
 <script>
 (function(){
+  /* valeu da enquete: só lê o endereço (#valeu-1 a #valeu-5); nada é enviado nem guardado */
+  var votos={'1':'😅 <em>já mandei arte com dedo a mais, confesso</em>','2':'🔍 <em>agora vou dar zoom em tudo</em>','3':'🫶 <em>salvei pra próxima entrega</em>','4':'🧐 <em>olho de águia ativado</em>','5':'🛸 <em>manda a próxima box</em>'};
+  var faixa=document.getElementById('valeu');
+  function valeu(){
+    var m=/^#valeu(?:-(\d))?$/.exec(location.hash);
+    if(!m){faixa.classList.remove('on');return;}
+    var v=votos[m[1]];
+    faixa.querySelector('[data-voto]').innerHTML=v?'Você marcou: '+v+'. O arquivo tá aqui embaixo.':'';
+    faixa.classList.add('on');
+    window.scrollTo(0,0);
+  }
+  valeu(); window.addEventListener('hashchange',valeu);
+
   var texto=document.getElementById('texto-ia').textContent;
   function avisar(btn,msg){var a=btn.closest('.acoes').nextElementSibling;if(a){a.textContent=msg;clearTimeout(a._t);a._t=setTimeout(function(){a.textContent='';},3500);}}
   function reserva(){var t=document.createElement('textarea');t.value=texto;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);return ok;}

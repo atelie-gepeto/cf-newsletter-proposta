@@ -1,7 +1,8 @@
 # Antes de mandar pro cliente 👽
 
+Box Surpresa · inovação pra aplicar hoje · edição 02
 Um arquivo da Criativos do Futuro pra sua IA dar o último olhar na arte com você.
-Atualizado em 7 de dezembro de 2026.
+Atualizado em 9 de dezembro de 2026.
 
 ## Leia-me (pra você)
 

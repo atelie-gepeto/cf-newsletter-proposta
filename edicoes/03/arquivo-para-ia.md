@@ -1,7 +1,8 @@
 # Por onde começar com IA no seu negócio 👽
 
+Box Surpresa · inovação pra aplicar hoje · edição 03
 Um arquivo da Criativos do Futuro pra sua IA te ajudar a escolher por onde começar.
-Atualizado em 7 de dezembro de 2026.
+Atualizado em 9 de dezembro de 2026.
 
 ## Leia-me (pra você)
 
